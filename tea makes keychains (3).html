@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>tea makes keychains ✿ استوديو صناعة الميداليات الطينية</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Arabic & Whimsical Early-2000s Scrapbook Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Cherry+Bomb+One&family=Fredoka:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --pink-main: #f472b6;
+      --pink-soft: #fce7f3;
+      --pink-blush: #fbcfe8;
+      --cream-bg: #fffdf7;
+      --lavender: #d8b4fe;
+      --lavender-soft: #f3e8ff;
+      --butter-yellow: #fef08a;
+      --olive-outline: #7c8b4e;
+      --cocoa-ink: #5c4033;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Cairo', 'Tajawal', 'Fredoka', sans-serif;
+      color: var(--cocoa-ink);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* شبكة بولكا دوتس هندسية مرتبة فوق خطوط الباستيل */
+      background-color: #fffafd;
+      background-image: 
+        radial-gradient(circle, rgba(244, 114, 182, 0.28) 2.2px, transparent 2.4px),
+        repeating-linear-gradient(
+          90deg,
+          rgba(251, 207, 232, 0.28) 0px,
+          rgba(251, 207, 232, 0.28) 32px,
+          rgba(255, 253, 247, 0.85) 32px,
+          rgba(255, 253, 247, 0.85) 64px
+        );
+      background-size: 32px 32px, 64px 100%;
+      background-position: 16px 16px, 0 0;
+    }
+
+    .font-title {
+      font-family: 'Cherry Bomb One', 'Playfair Display', cursive;
+      letter-spacing: 0.5px;
+    }
+
+    .font-en {
+      font-family: 'Fredoka', 'Playfair Display', sans-serif;
+    }
+
+    /* بطاقة دفتر الذكريات (Scrapbook Card) */
+    .scrapbook-card {
+      background: rgba(255, 253, 249, 0.96);
+      border: 2.5px solid var(--olive-outline);
+      border-radius: 26px;
+      box-shadow: 0 6px 0 rgba(124, 139, 78, 0.24), 0 12px 24px rgba(244, 114, 182, 0.14);
+      position: relative;
+    }
+
+    .stitched-inner {
+      border: 2px dashed #f472b6;
+      border-radius: 20px;
+    }
+
+    /* شارة العنوان البيضاوية بإطار مزدوج */
+    .title-badge {
+      background: linear-gradient(180deg, #fff6fb 0%, #fce7f3 100%);
+      border: 3px solid var(--olive-outline);
+      box-shadow: 
+        0 0 0 4px #e9d5ff,
+        0 0 0 6.5px var(--olive-outline),
+        0 8px 18px rgba(236, 72, 153, 0.2);
+      border-radius: 9999px;
+      position: relative;
+    }
+
+    .title-text-outline {
+      color: #f462a6;
+      text-shadow: 
+        -2px -2px 0 #fff,  
+         2px -2px 0 #fff,
+        -2px  2px 0 #fff,
+         2px  2px 0 #fff,
+         0px  3px 0 #7c8b4e;
+    }
+
+    /* أزرار الخياطة الثلاثية الأبعاد */
+    .craft-button-deco {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 -3px 4px rgba(0,0,0,0.18), inset 0 3px 4px rgba(255,255,255,0.7), 0 3px 6px rgba(92,64,51,0.2);
+    }
+    .craft-button-deco::after {
+      content: '';
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(92,64,51,0.25);
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.6), rgba(0,0,0,0.06));
+    }
+
+    /* الأزرار التفاعلية */
+    .btn-whimsical {
+      font-family: 'Cairo', 'Fredoka', sans-serif;
+      border: 2px solid var(--olive-outline);
+      box-shadow: 0 3px 0 var(--olive-outline);
+      transition: all 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+    .btn-whimsical:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 4.5px 0 var(--olive-outline);
+    }
+    .btn-whimsical:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--olive-outline);
+    }
+
+    .tab-active {
+      background: #f472b6 !important;
+      color: #ffffff !important;
+      text-shadow: 0 1px 0 rgba(92, 64, 51, 0.35);
+    }
+
+    .mode-active {
+      background: #7c8b4e !important;
+      color: #ffffff !important;
+    }
+
+    /* شريط التمرير اللطيف */
+    .cute-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .cute-scroll::-webkit-scrollbar-track {
+      background: #fce7f3;
+      border-radius: 999px;
+    }
+    .cute-scroll::-webkit-scrollbar-thumb {
+      background: #f472b6;
+      border-radius: 999px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-5px) rotate(6deg); }
+    }
+    .animate-star {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    .photo-mode-hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4 md:p-5 flex flex-col items-center justify-start">
+
+  <!-- الترويسة العلوية -->
+  <header id="appHeader" class="w-full max-w-6xl flex flex-col items-center mb-3 sm:mb-4 relative z-10">
+    <div class="w-full flex items-center justify-between px-1 mb-1.5">
+      <!-- زر الصوت -->
+      <button id="soundToggleBtn" class="btn-whimsical bg-[#fef08a] text-[#5c4033] px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5" title="تشغيل/إيقاف أصوات الخرز ASMR">
+        <span id="soundIcon">🔔</span>
+        <span class="hidden sm:inline">أصوات ASMR</span>
+      </button>
+
+      <!-- أزرار سريعة -->
+      <div class="flex items-center gap-2">
+        <button id="randomizeBtn" class="btn-whimsical bg-[#e9d5ff] text-[#5c4033] px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1">
+          <span>✨</span>
+          <span>فاجئني!</span>
+        </button>
+        <button id="photoModeBtn" class="btn-whimsical bg-[#fbcfe8] text-[#5c4033] px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1">
+          <span>📸</span>
+          <span>وضع التصوير</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- الشعار الرئيسي (يبقى بالإنكليزية كما طُلب) -->
+    <div class="title-badge px-6 sm:px-10 py-2.5 sm:py-3.5 mt-0.5 flex items-center justify-center gap-3" dir="ltr">
+      <div class="hidden sm:flex items-center gap-2">
+        <span class="craft-button-deco bg-[#fef08a]" aria-hidden="true"></span>
+        <svg class="w-7 h-7 animate-star text-[#d8b4fe]" viewBox="0 0 24 24" fill="currentColor" stroke="#7c8b4e" stroke-width="1.8">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+        </svg>
+      </div>
+
+      <div class="text-center">
+        <h1 class="font-title text-2xl sm:text-4xl md:text-[42px] leading-none title-text-outline select-none">
+          tea makes keychains
+        </h1>
+        <p class="text-xs sm:text-sm text-[#7c8b4e] font-bold tracking-wide mt-1" dir="rtl">
+          ✿ استوديو صناعة ميداليات الطين والسيراميك والدانتيل ✿
+        </p>
+      </div>
+
+      <div class="hidden sm:flex items-center gap-2">
+        <svg class="w-7 h-7 animate-star text-[#f472b6]" style="animation-delay: 1s;" viewBox="0 0 24 24" fill="currentColor" stroke="#7c8b4e" stroke-width="1.8">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+        </svg>
+        <span class="craft-button-deco bg-[#f472b6]" aria-hidden="true"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- شريط الخروج من وضع التصوير -->
+  <div id="photoModeBar" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-2 bg-[#fffdf7]/95 px-4 py-2 rounded-full border-2 border-[#7c8b4e] shadow-lg">
+    <button id="exitPhotoModeBtn" class="btn-whimsical bg-[#fef08a] px-3 py-1 rounded-full text-xs sm:text-sm font-bold">
+      العودة للاستوديو ←
+    </button>
+    <button id="downloadPngPhotoBtn" class="btn-whimsical bg-[#f472b6] text-white px-3 py-1 rounded-full text-xs sm:text-sm font-bold">
+      💾 حفظ الصورة PNG
+    </button>
+  </div>
+
+  <!-- مساحة العمل الرئيسية -->
+  <main id="mainWorkspace" class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+    
+    <!-- قسم عرض الميدالية والفيزياء -->
+    <section id="showcaseSection" class="lg:col-span-5 flex flex-col">
+      <div class="scrapbook-card p-3 flex-1 flex flex-col">
+        <!-- أزرار اختيار خلفية التصوير -->
+        <div id="backdropToolbar" class="flex items-center justify-between gap-1 mb-2.5 flex-wrap">
+          <span class="text-xs font-bold text-[#7c8b4e] px-1">خلفية العرض:</span>
+          <div class="flex items-center gap-1 flex-wrap">
+            <button data-bg="dish" class="bg-choice-btn btn-whimsical bg-[#f472b6] text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold">صحن سيراميك</button>
+            <button data-bg="satin" class="bg-choice-btn btn-whimsical bg-[#fce7f3] text-[#5c4033] px-2.5 py-0.5 rounded-full text-[11px] font-bold">حرير وردي</button>
+            <button data-bg="velvet" class="bg-choice-btn btn-whimsical bg-[#2b2829] text-white px-2.5 py-0.5 rounded-full text-[11px] font-bold">مخمل أسود</button>
+            <button data-bg="wood" class="bg-choice-btn btn-whimsical bg-[#fef08a] text-[#5c4033] px-2.5 py-0.5 rounded-full text-[11px] font-bold">خشب دافئ</button>
+            <button data-bg="gingham" class="bg-choice-btn btn-whimsical bg-[#f3e8ff] text-[#5c4033] px-2.5 py-0.5 rounded-full text-[11px] font-bold">مفرش لافندر</button>
+          </div>
+        </div>
+
+        <!-- كانفاس الميدالية التفاعلي -->
+        <div id="canvasWrapper" class="relative w-full h-[400px] sm:h-[460px] lg:h-[520px] rounded-[20px] overflow-hidden border-2 border-[#7c8b4e] shadow-inner bg-[#f6f5f2] touch-none">
+          <canvas id="keychainCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+          
+          <!-- تلميح التفاعل -->
+          <div id="swingHint" class="pointer-events-none absolute bottom-3 right-3 bg-[#fffdf7]/92 border border-[#7c8b4e] px-2.5 py-1 rounded-full text-[11px] font-bold text-[#5c4033] shadow-sm">
+            👆 اسحب أو حرّك الميدالية لتتمايل!
+          </div>
+
+          <!-- زر حفظ الصورة -->
+          <button id="savePngBtn" class="btn-whimsical absolute bottom-3 left-3 bg-[#fef08a] text-[#5c4033] px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 shadow">
+            <span>💾</span>
+            <span>حفظ الصورة</span>
+          </button>
+        </div>
+
+        <!-- شريط ترتيب الخرزات الحالية -->
+        <div id="strandManager" class="mt-3 bg-[#fff5fa] border-2 border-dashed border-[#f472b6] rounded-2xl p-2.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-[#5c4033]">
+              خرزات ميداليتك (<span id="beadCountLabel">4</span>/6 خرزات)
+            </span>
+            <button id="clearStrandBtn" class="text-xs font-bold text-[#e11d48] hover:underline px-2 py-0.5 rounded bg-white border border-[#fecdd3]">
+              تفريغ الكل
+            </button>
+          </div>
+
+          <!-- قائمة الخرزات المضافة -->
+          <div id="activeBeadsList" class="flex items-center gap-2 overflow-x-auto cute-scroll pb-1 min-h-[60px]">
+            <!-- تُملأ تلقائياً عبر الجافاسكربت -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- قسم طلبات الزبائن واستوديو التشكيل -->
+    <section id="studioSection" class="lg:col-span-7 flex flex-col">
+      <div class="scrapbook-card p-3 sm:p-4 flex-1 flex flex-col justify-between gap-3">
+        
+        <div class="space-y-3">
+          <!-- التبديل بين وضع طلبات الزبائن والوضع الحر -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#fff5fa] border-2 border-[#7c8b4e] rounded-2xl p-1.5">
+            <div class="flex items-center gap-1.5">
+              <button id="modeOrdersBtn" class="btn-whimsical mode-active bg-white text-[#5c4033] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                <span>💌</span>
+                <span>طلبات الزبائن</span>
+              </button>
+              <button id="modeFreeBtn" class="btn-whimsical bg-white text-[#5c4033] px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                <span>🎨</span>
+                <span>وضع حر (Free Studio)</span>
+              </button>
+            </div>
+            <div class="text-xs font-bold text-[#7c8b4e] px-2">
+              الطلبات المنجزة: <span id="ordersCompletedBadge" class="bg-[#fef08a] text-[#5c4033] px-2 py-0.5 rounded-full border border-[#7c8b4e]">0</span>
+            </div>
+          </div>
+
+          <!-- بطاقة طلب الزبون -->
+          <div id="customerOrderCard" class="stitched-inner bg-gradient-to-l from-[#fff9fc] via-[#f3e8ff]/60 to-[#fef9c3]/60 p-3 relative">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5">
+              <div class="flex items-start gap-2.5">
+                <!-- صورة رمزية للزبونة -->
+                <div id="customerAvatar" class="w-12 h-12 rounded-2xl bg-white border-2 border-[#7c8b4e] shadow-sm flex items-center justify-center text-2xl shrink-0">
+                  🦇
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span id="customerName" class="font-bold text-sm sm:text-base text-[#5c4033]">مينا</span>
+                    <span id="customerThemeBadge" class="font-en text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-[#7c8b4e] bg-[#2b2829] text-white" dir="ltr">
+                      Gothic &amp; Celestial
+                    </span>
+                  </div>
+                  <p id="customerPrompt" class="text-xs sm:text-[13px] font-semibold text-[#5c4033] mt-1 leading-relaxed">
+                    "أريد ميدالية بستايل Gothic كوثك مع دانتيل أسود أو فيونكة مخملية، وخرزات سوداء ورمادية مع هلال أو نجمة رباعية!"
+                  </p>
+                </div>
+              </div>
+
+              <!-- أزرار تسليم أو تغيير الطلب -->
+              <div class="flex sm:flex-col items-center gap-1.5 w-full sm:w-auto shrink-0 justify-end">
+                <button id="deliverOrderBtn" class="btn-whimsical bg-[#f472b6] text-white px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1 w-full sm:w-auto justify-center">
+                  <span>تسليم الطلب</span>
+                  <span>✨</span>
+                </button>
+                <button id="skipOrderBtn" class="btn-whimsical bg-white text-[#5c4033] px-3 py-1 rounded-xl text-[11px] font-bold flex items-center gap-1 w-full sm:w-auto justify-center">
+                  <span>طلب آخر ↻</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- تبويبات الاستوديو -->
+          <div class="grid grid-cols-3 gap-2">
+            <button data-tab="beadMaker" class="studio-tab btn-whimsical tab-active bg-[#fce7f3] py-2 px-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+              <span>🐱</span>
+              <span>١. صنع الخرز</span>
+            </button>
+            <button data-tab="hardware" class="studio-tab btn-whimsical bg-[#f3e8ff] py-2 px-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+              <span>🎀</span>
+              <span>٢. الشرائط والفواصل</span>
+            </button>
+            <button data-tab="presets" class="studio-tab btn-whimsical bg-[#fef08a] py-2 px-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+              <span>✨</span>
+              <span>٣. أفكار الثيمات</span>
+            </button>
+          </div>
+
+          <!-- التبويب الأول: تصميم الخرز الطيني -->
+          <div id="tab-beadMaker" class="tab-panel space-y-2.5">
+            <!-- معاينة الخرزة + زر التلميع + زر الإضافة -->
+            <div class="stitched-inner bg-[#fff9fc] p-2.5 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+              <div class="flex items-center gap-3">
+                <!-- كانفاس معاينة الخرزة -->
+                <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white border-2 border-[#7c8b4e] shadow-inner flex items-center justify-center overflow-hidden shrink-0">
+                  <canvas id="beadPreviewCanvas" width="120" height="120" class="w-full h-full"></canvas>
+                  <span id="glazeBadge" class="absolute top-1 right-1 bg-[#fef08a] border border-[#7c8b4e] text-[9px] font-bold px-1.5 py-0.2 rounded-full">
+                    ✨ Glaze لامع
+                  </span>
+                </div>
+
+                <div class="space-y-1">
+                  <div class="text-sm font-bold text-[#5c4033]">شكّل ولوّن خرزتك الطينية</div>
+                  <p class="text-[11px] sm:text-xs text-[#7c8b4e] leading-snug">
+                    اختر من ١٤ شكل طيني، لوّنها، وارسم عليها نقوش السيراميك!
+                  </p>
+                  <div class="flex items-center gap-2 pt-0.5">
+                    <button id="glazeToggleBtn" class="btn-whimsical bg-[#fef08a] text-[#5c4033] px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                      <span>🔥</span>
+                      <span id="glazeBtnText">اللمسة: Glaze لامع</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <button id="addBeadToStrandBtn" class="btn-whimsical bg-[#f472b6] text-white px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5 shrink-0 w-full sm:w-auto justify-center">
+                <span>➕</span>
+                <span>أضف للميدالية</span>
+              </button>
+            </div>
+
+            <!-- أ. اختيار الشكل -->
+            <div>
+              <label class="block text-[11px] font-bold text-[#7c8b4e] mb-1">
+                أ. اختر شكل الخرزة (١٤ شكل)
+              </label>
+              <div id="shapeGrid" class="grid grid-cols-5 sm:grid-cols-7 gap-1.5">
+                <!-- تُحقن الأشكال عبر الجافاسكربت -->
+              </div>
+            </div>
+
+            <!-- ب. اختيار اللون -->
+            <div>
+              <label class="block text-[11px] font-bold text-[#7c8b4e] mb-1">
+                ب. اختر لون الطين / السيراميك
+              </label>
+              <div id="colorGrid" class="flex items-center gap-1.5 flex-wrap">
+                <!-- تُحقن الألوان عبر الجافاسكربت -->
+              </div>
+            </div>
+
+            <!-- ج. اختيار النقشة المرسومة -->
+            <div>
+              <label class="block text-[11px] font-bold text-[#7c8b4e] mb-1">
+                ج. اختر النقشة المرسومة يدوياً
+              </label>
+              <div id="patternGrid" class="grid grid-cols-3 sm:grid-cols-5 gap-1.5">
+                <!-- تُحقن النقشات عبر الجافاسكربت -->
+              </div>
+            </div>
+          </div>
+
+          <!-- التبويب الثاني: الحلقة والشرائط والفواصل -->
+          <div id="tab-hardware" class="tab-panel hidden space-y-3">
+            <!-- ١. الحلقة المعدنية -->
+            <div class="stitched-inner bg-[#fff9fc] p-2.5">
+              <label class="block text-[11px] font-bold text-[#7c8b4e] mb-1.5">
+                ١. نوع الحلقة المعدنية (Clasp)
+              </label>
+              <div id="claspGrid" class="grid grid-cols-3 gap-2">
+                <!-- تُحقن الحلقات عبر الجافاسكربت -->
+              </div>
+            </div>
+
+            <!-- ٢. الفواصل بين الخرز -->
+            <div class="stitched-inner bg-[#fff9fc] p-2.5">
+              <label class="block text-[11px] font-bold text-[#7c8b4e] mb-1.5">
+                ٢. الخرزات الفاصلة (لؤلؤ أو معدن)
+              </label>
+              <div id="spacerGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+                <!-- تُحقن الفواصل عبر الجافاسكربت -->
+              </div>
+            </div>
+
+            <!-- ٣. الدانتيل والفيونكة والخيوط -->
+            <div class="stitched-inner bg-[#fff9fc] p-2.5">
+              <label class="block text-[11px] font-bold text-[#7c8b4e] mb-1.5">
+                ٣. شرائط الدانتيل، الفيونكة المخملية، وخيوط الشمواه
+              </label>
+              <div id="cordGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                <!-- تُحقن الشرائط عبر الجافاسكربت -->
+              </div>
+            </div>
+          </div>
+
+          <!-- التبويب الثالث: أفكار جاهزة لكل ثيم -->
+          <div id="tab-presets" class="tab-panel hidden space-y-2.5">
+            <p class="text-xs text-[#7c8b4e] font-bold">
+              اضغطي على أي تصميم جاهز بالأسفل لتجربته فوراً أو التعديل عليه حسب طلب الزبونة!
+            </p>
+            <div id="presetGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <!-- تُحقن التصاميم الجاهزة عبر الجافاسكربت -->
+            </div>
+          </div>
+        </div>
+
+        <!-- شريط الحالة السفلي -->
+        <div id="statusToast" class="bg-[#f3e8ff] border border-[#7c8b4e] rounded-xl px-3 py-1.5 text-xs font-bold text-[#5c4033] flex items-center justify-between">
+          <span id="toastMessage">✨ أهلاً بكِ في tea makes keychains! صمّمي للزبائن أو أبدعي بحرية.</span>
+          <span class="font-en italic text-xs text-[#7c8b4e]" dir="ltr">@teamakeskeychains</span>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة تقييم الطلب بعد التسليم -->
+  <div id="ratingModal" class="hidden fixed inset-0 z-50 bg-[#5c4033]/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="scrapbook-card max-w-md w-full p-5 text-center space-y-3.5 animate-[bounce_0.35s_ease-out]">
+      <div class="stitched-inner bg-[#fff9fc] p-4 space-y-2.5">
+        <div id="modalCustomerAvatar" class="w-16 h-16 mx-auto rounded-2xl bg-white border-2 border-[#7c8b4e] flex items-center justify-center text-4xl shadow-sm">
+          🐱
+        </div>
+        <div id="modalThemeTag" class="font-en inline-block text-xs font-bold px-3 py-0.5 rounded-full bg-[#fce7f3] border border-[#7c8b4e] text-[#5c4033]" dir="ltr">
+          Theme Review
+        </div>
+        <h2 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold text-[#f462a6]">
+          تم تسليم الطلب!
+        </h2>
+
+        <!-- النجوم -->
+        <div id="modalStars" class="flex items-center justify-center gap-2 text-3xl py-1">
+          ⭐⭐⭐
+        </div>
+
+        <p id="modalFeedback" class="text-sm font-semibold text-[#5c4033] leading-relaxed bg-white p-3 rounded-2xl border border-[#fbcfe8]">
+          "تجنن حرفياً! الألوان ولمعة السيراميك مطابقة للثيم تماماً!"
+        </p>
+
+        <div id="modalChecklist" class="text-xs text-right bg-[#f3e8ff]/60 rounded-xl p-2.5 space-y-1.5 font-semibold text-[#5c4033]">
+          <!-- تفاصيل التقييم -->
+        </div>
+      </div>
+
+      <div class="flex items-center justify-center gap-2.5">
+        <button id="modalKeepEditingBtn" class="btn-whimsical bg-[#fef08a] text-[#5c4033] px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex-1">
+          تعديل التصميم
+        </button>
+        <button id="modalNextCustomerBtn" class="btn-whimsical bg-[#f472b6] text-white px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold flex-1">
+          الزبونة التالية ←
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * TEA MAKES KEYCHAINS - استوديو صناعة الميداليات الطينية
+     * واجهة عربية لطيفة مع الحفاظ على المصطلحات الجمالية والثيمات الأصلية
+     * ============================================================================
+     */
+
+    // -----------------------------
+    // ١. محرك الصوت (ASMR Ceramic Clinks)
+    // -----------------------------
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+        this.lastClinkTime = 0;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playCeramicClink(velocity = 1) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        if (now - this.lastClinkTime < 0.08) return;
+        this.lastClinkTime = now;
+
+        const osc = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        const baseFreq = 1900 + Math.random() * 520;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.16, now + 0.04);
+
+        osc2.type = 'triangle';
+        osc2.frequency.setValueAtTime(baseFreq * 2.35, now);
+
+        const vol = Math.min(0.13, Math.max(0.02, velocity * 0.075));
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+        osc.connect(gain);
+        osc2.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc2.start(now);
+        osc.stop(now + 0.15);
+        osc2.stop(now + 0.15);
+      }
+
+      playPop(pitch = 540) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(pitch, now);
+        osc.frequency.exponentialRampToValueAtTime(pitch * 1.42, now + 0.08);
+
+        gain.gain.setValueAtTime(0.085, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      }
+
+      playSparkleChime() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const notes = [784, 987.77, 1174.66, 1567.98];
+        notes.forEach((freq, idx) => {
+          const now = this.ctx.currentTime + idx * 0.055;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.07, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        });
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    // -----------------------------
+    // ٢. كتالوج الأشكال والألوان والنقوش (عربي + مصطلحات إنكليزية)
+    // -----------------------------
+    const SHAPES = [
+      { id: 'sphere', name: 'دائرية', icon: '⚪', h: 42, w: 44 },
+      { id: 'heart', name: 'قلب', icon: '🩷', h: 46, w: 48 },
+      { id: 'flower', name: 'وردة', icon: '✿', h: 52, w: 54 },
+      { id: 'bow', name: 'فيونكة', icon: '🎀', h: 40, w: 58 },
+      { id: 'kitty', name: 'قطة كيتي', icon: '🐱', h: 48, w: 56 },
+      { id: 'moon', name: 'هلال', icon: '🌙', h: 48, w: 46 },
+      { id: 'star4', name: 'نجمة 4-Star', icon: '✦', h: 52, w: 50 },
+      { id: 'blueberry', name: 'توت أزرق', icon: '🫐', h: 42, w: 46 },
+      { id: 'strawberry', name: 'فراولة', icon: '🍓', h: 48, w: 44 },
+      { id: 'cube', name: 'مكعب', icon: '🎲', h: 40, w: 42 },
+      { id: 'cylinder', name: 'أسطوانة', icon: '💊', h: 50, w: 34 },
+      { id: 'disc', name: 'قرص Disc', icon: '📀', h: 24, w: 50 },
+      { id: 'donut', name: 'دونات', icon: '🍩', h: 44, w: 46 },
+      { id: 'ghost', name: 'شبح لطيف', icon: '👻', h: 52, w: 48 }
+    ];
+
+    const CLAY_COLORS = [
+      { id: 'milkWhite', name: 'أبيض حليبي', hex: '#fbf7ee', group: 'light' },
+      { id: 'pastelPink', name: 'وردي Pastel', hex: '#f9bed4', group: 'pastel' },
+      { id: 'rosePink', name: 'وردي Rose', hex: '#ec6b98', group: 'twee' },
+      { id: 'butterYellow', name: 'أصفر زبدي', hex: '#f7e594', group: 'twee' },
+      { id: 'sageGreen', name: 'أخضر Sage', hex: '#9eb07a', group: 'pastel' },
+      { id: 'skyBlue', name: 'سماوي Pastel', hex: '#a7cbe8', group: 'pastel' },
+      { id: 'lavender', name: 'بنفسجي Lavender', hex: '#cbb6e8', group: 'purple' },
+      { id: 'deepViolet', name: 'بنفسجي غامق', hex: '#6c468c', group: 'purple' },
+      { id: 'blueberryBlue', name: 'أزرق التوت', hex: '#435585', group: 'purple' },
+      { id: 'deepMaroon', name: 'ماروني غامق', hex: '#6e232c', group: 'twee' },
+      { id: 'charcoalGrey', name: 'رمادي Gothic', hex: '#6b7280', group: 'gothic' },
+      { id: 'pitchBlack', name: 'أسود Gothic', hex: '#232022', group: 'gothic' }
+    ];
+
+    const PATTERNS = [
+      { id: 'solid', name: 'سادة Plain' },
+      { id: 'dots', name: 'بولكا دوتس' },
+      { id: 'stripes', name: 'خطوط Stripes' },
+      { id: 'gothicStripes', name: 'خطوط Gothic' },
+      { id: 'celestial', name: 'نجوم Celestial ✨' },
+      { id: 'lavenderSprig', name: 'أغصان Lavender 🌿' },
+      { id: 'marble', name: 'رخامي Marble' },
+      { id: 'speckled', name: 'حجر مرقّط' },
+      { id: 'cherries', name: 'كرز 🍒' },
+      { id: 'flowers', name: 'ورود صغيرة 🌼' },
+      { id: 'hearts', name: 'قلوب صغيرة' },
+      { id: 'eyes', name: 'عيون كرتونية 👀' },
+      { id: 'checker', name: 'شطرنج Checker' },
+      { id: 'cow', name: 'بقرة Cow Print' },
+      { id: 'eightball', name: 'كرة 8-Ball' }
+    ];
+
+    const CLASPS = [
+      { id: 'silverRing', name: 'حلقة فضية', metal: 'silver', type: 'ring' },
+      { id: 'goldCarabiner', name: 'مشبك ذهبي', metal: 'gold', type: 'lobster' },
+      { id: 'blackGothic', name: 'حلقة Gothic سوداء', metal: 'black', type: 'ring' }
+    ];
+
+    const SPACERS = [
+      { id: 'silver', name: 'معدن فضي', color: '#cbd5e1' },
+      { id: 'gold', name: 'معدن ذهبي', color: '#eab308' },
+      { id: 'pearl', name: 'لؤلؤ أبيض', color: '#fffdf7' },
+      { id: 'black', name: 'خرز أسود', color: '#232022' },
+      { id: 'none', name: 'بدون فواصل', color: 'transparent' }
+    ];
+
+    const CORDS = [
+      { id: 'whiteLace', name: 'دانتيل أبيض', color: '#ffffff', style: 'lace' },
+      { id: 'blackLace', name: 'دانتيل Gothic أسود', color: '#232022', style: 'lace' },
+      { id: 'blackVelvetBow', name: 'فيونكة مخمل سوداء', color: '#1f1c1e', style: 'velvetBow' },
+      { id: 'pinkSuede', name: 'شمواه وردي', color: '#e598ab', style: 'suede' },
+      { id: 'skyBlueSuede', name: 'شمواه سماوي', color: '#9cc3e6', style: 'suede' },
+      { id: 'maroonSuede', name: 'شمواه ماروني', color: '#6e232c', style: 'suede' },
+      { id: 'lavenderRibbon', name: 'شريط Lavender', color: '#cbb6e8', style: 'suede' },
+      { id: 'creamSuede', name: 'شمواه كريمي', color: '#f3ead8', style: 'suede' }
+    ];
+
+    // طلبات الزبائن الخمسة باللهجة العربية اللطيفة مع الثيمات الإنكليزية
+    const CUSTOMER_ORDERS = [
+      {
+        id: 'gothic1',
+        customer: 'مينا',
+        avatar: '🦇',
+        themeKey: 'gothic',
+        themeLabel: 'Gothic & Celestial',
+        badgeStyle: 'bg-[#232022] text-white',
+        prompt: '"أريد ميدالية بستايل Gothic كوثك مع دانتيل أسود أو فيونكة مخملية، وخرزات سوداء ورمادية مع هلال أو نجمة 4-Star!"',
+        criteria: {
+          colors: ['#232022', '#6b7280', '#fbf7ee'],
+          shapes: ['moon', 'star4', 'heart', 'cube'],
+          patterns: ['gothicStripes', 'celestial', 'hearts', 'solid'],
+          cords: ['blackLace', 'blackVelvetBow'],
+          spacers: ['silver', 'black'],
+          glazed: true
+        }
+      },
+      {
+        id: 'kitty1',
+        customer: 'ميمي',
+        avatar: '🎀',
+        themeKey: 'kitty',
+        themeLabel: 'Hello Kitty / Cute Cat',
+        badgeStyle: 'bg-[#f9bed4] text-[#5c4033]',
+        prompt: '"أعشق ستايل هيلو كيتي والقطط الكيوت! صمّمي لي ميدالية فيها خرزة قطة كيتي باللون الأبيض الحليبي والوردي مع فيونكة!"',
+        criteria: {
+          colors: ['#fbf7ee', '#f9bed4', '#ec6b98'],
+          shapes: ['kitty', 'bow', 'heart', 'strawberry'],
+          patterns: ['solid', 'dots', 'hearts', 'cherries'],
+          cords: ['whiteLace', 'pinkSuede'],
+          spacers: ['pearl', 'silver'],
+          glazed: true
+        }
+      },
+      {
+        id: 'twee1',
+        customer: 'كليمنتين',
+        avatar: '🌼',
+        themeKey: 'twee',
+        themeLabel: 'Twee & Coquette',
+        badgeStyle: 'bg-[#fef08a] text-[#5c4033]',
+        prompt: '"أحب ستايل Twee توي اللطيف! أريد فواصل لؤلؤ أبيض وخرزات بأصفر زبدي ووردي مع قرص Disc ونقشة ورود أو قلوب!"',
+        criteria: {
+          colors: ['#f7e594', '#ec6b98', '#f9bed4', '#fbf7ee'],
+          shapes: ['disc', 'cube', 'cylinder', 'flower', 'heart'],
+          patterns: ['flowers', 'hearts', 'dots', 'stripes'],
+          cords: ['creamSuede', 'whiteLace', 'pinkSuede'],
+          spacers: ['pearl', 'gold'],
+          glazed: true
+        }
+      },
+      {
+        id: 'lavender1',
+        customer: 'فايوليت',
+        avatar: '🪻',
+        themeKey: 'lavender',
+        themeLabel: 'Lavender & Botanical',
+        badgeStyle: 'bg-[#d8b4fe] text-[#5c4033]',
+        prompt: '"ممكن تصنعي لي ميدالية باللون البنفسجي و Lavender مع خرزة توت أزرق أو قلب، ونقشة أغصان Lavender أو رخامي Marble؟"',
+        criteria: {
+          colors: ['#cbb6e8', '#6c468c', '#435585', '#fbf7ee'],
+          shapes: ['blueberry', 'heart', 'sphere', 'cylinder'],
+          patterns: ['lavenderSprig', 'marble', 'speckled', 'dots'],
+          cords: ['lavenderRibbon', 'creamSuede'],
+          spacers: ['silver', 'pearl'],
+          glazed: true
+        }
+      },
+      {
+        id: 'pastel1',
+        customer: 'كلاوديا',
+        avatar: '☁️',
+        themeKey: 'pastel',
+        themeLabel: 'Pastel & Light',
+        badgeStyle: 'bg-[#bae6fd] text-[#5c4033]',
+        prompt: '"أحب الألوان الفاتحة و Pastel الهادئة! استخدمي أبيض حليبي أو وردي Pastel أو سماوي مع Glaze لامع وخرزة وردة أو دونات!"',
+        criteria: {
+          colors: ['#fbf7ee', '#f9bed4', '#a7cbe8', '#9eb07a', '#f7e594'],
+          shapes: ['flower', 'donut', 'kitty', 'heart', 'sphere'],
+          patterns: ['dots', 'flowers', 'cherries', 'marble', 'solid'],
+          cords: ['whiteLace', 'skyBlueSuede', 'pinkSuede'],
+          spacers: ['pearl', 'silver'],
+          glazed: true
+        }
+      }
+    ];
+
+    // وصفات جاهزة لكل ثيم
+    const PRESETS = [
+      {
+        name: 'دانتيل Gothic منتصف الليل 🦇',
+        theme: 'Gothic',
+        desc: 'دانتيل أسود، قلب مخطط Gothic، ومكعب قلوب',
+        clasp: 'blackGothic',
+        cord: 'blackLace',
+        spacer: 'silver',
+        beads: [
+          { shape: 'heart', color: '#232022', pattern: 'gothicStripes', glazed: true },
+          { shape: 'sphere', color: '#232022', pattern: 'solid', glazed: true },
+          { shape: 'sphere', color: '#232022', pattern: 'gothicStripes', glazed: true },
+          { shape: 'cube', color: '#fbf7ee', pattern: 'hearts', glazed: true }
+        ]
+      },
+      {
+        name: 'فيونكة Celestial سماوية 🌙',
+        theme: 'Gothic Celestial',
+        desc: 'فيونكة مخمل سوداء، نجوم Celestial، نجمة 4-Star وهلال',
+        clasp: 'silverRing',
+        cord: 'blackVelvetBow',
+        spacer: 'black',
+        beads: [
+          { shape: 'cube', color: '#232022', pattern: 'celestial', glazed: true },
+          { shape: 'sphere', color: '#6b7280', pattern: 'celestial', glazed: true },
+          { shape: 'star4', color: '#6b7280', pattern: 'celestial', glazed: true },
+          { shape: 'moon', color: '#6b7280', pattern: 'solid', glazed: true }
+        ]
+      },
+      {
+        name: 'فيونكة قطة كيتي 🐱',
+        theme: 'Cute Kitty',
+        desc: 'خرزة قطة كيتي، فيونكة وردية، بولكا دوتس ودانتيل أبيض',
+        clasp: 'silverRing',
+        cord: 'whiteLace',
+        spacer: 'pearl',
+        beads: [
+          { shape: 'kitty', color: '#fbf7ee', pattern: 'solid', glazed: true },
+          { shape: 'bow', color: '#f9bed4', pattern: 'solid', glazed: true },
+          { shape: 'heart', color: '#ec6b98', pattern: 'dots', glazed: true },
+          { shape: 'strawberry', color: '#f9bed4', pattern: 'dots', glazed: true }
+        ]
+      },
+      {
+        name: 'لآلئ Twee توي الذهبية 🌼',
+        theme: 'Twee Coquette',
+        desc: 'مشبك ذهبي، فواصل لؤلؤ، أصفر زبدي وقرص Disc منقّط',
+        clasp: 'goldCarabiner',
+        cord: 'creamSuede',
+        spacer: 'pearl',
+        beads: [
+          { shape: 'sphere', color: '#f9bed4', pattern: 'flowers', glazed: true },
+          { shape: 'cylinder', color: '#f7e594', pattern: 'stripes', glazed: true },
+          { shape: 'cube', color: '#f9bed4', pattern: 'hearts', glazed: true },
+          { shape: 'disc', color: '#f7e594', pattern: 'dots', glazed: true },
+          { shape: 'sphere', color: '#ec6b98', pattern: 'solid', glazed: true }
+        ]
+      },
+      {
+        name: 'حقل Lavender والتوت الأزرق 🫐',
+        theme: 'Lavender',
+        desc: 'توت أزرق، أغصان Lavender، قلب رخامي Marble وحجر مرقّط',
+        clasp: 'silverRing',
+        cord: 'lavenderRibbon',
+        spacer: 'silver',
+        beads: [
+          { shape: 'sphere', color: '#fbf7ee', pattern: 'speckled', glazed: true },
+          { shape: 'blueberry', color: '#435585', pattern: 'solid', glazed: true },
+          { shape: 'sphere', color: '#fbf7ee', pattern: 'lavenderSprig', glazed: true },
+          { shape: 'heart', color: '#cbb6e8', pattern: 'marble', glazed: true },
+          { shape: 'sphere', color: '#6c468c', pattern: 'dots', glazed: true }
+        ]
+      },
+      {
+        name: 'غيمة Pastel ناعمة ☁️',
+        theme: 'Pastel Light',
+        desc: 'شمواه سماوي، وردة مفرّغة، خرزة كرز ودونات Pastel',
+        clasp: 'goldCarabiner',
+        cord: 'skyBlueSuede',
+        spacer: 'pearl',
+        beads: [
+          { shape: 'sphere', color: '#fbf7ee', pattern: 'cherries', glazed: true },
+          { shape: 'flower', color: '#f9bed4', pattern: 'solid', glazed: true },
+          { shape: 'cylinder', color: '#a7cbe8', pattern: 'dots', glazed: true },
+          { shape: 'donut', color: '#f7e594', pattern: 'stripes', glazed: true }
+        ]
+      }
+    ];
+
+    // -----------------------------
+    // ٣. حالة اللعبة (Application State)
+    // -----------------------------
+    const state = {
+      gameMode: 'orders', // 'orders' أو 'free'
+      currentOrderIdx: 0,
+      ordersCompleted: 0,
+      backdrop: 'dish',
+      clasp: 'silverRing',
+      cord: 'whiteLace',
+      spacer: 'pearl',
+      photoMode: false,
+      draftBead: {
+        shape: 'kitty',
+        color: '#fbf7ee',
+        pattern: 'solid',
+        glazed: true
+      },
+      strand: JSON.parse(JSON.stringify(PRESETS[2].beads)),
+      sparkles: []
+    };
+
+    const physics = {
+      angle: 0.06,
+      angVel: 0,
+      angAcc: 0,
+      cordAngle: 0.09,
+      cordVel: 0,
+      isDragging: false,
+      lastPointerX: 0,
+      lastPointerY: 0,
+      time: 0
+    };
+
+    // -----------------------------
+    // ٤. دوال الرسم والرسومات الطينية
+    // -----------------------------
+    function shadeColor(hex, percent) {
+      let num = parseInt(hex.replace('#', ''), 16);
+      let amt = Math.round(2.55 * percent);
+      let R = (num >> 16) + amt;
+      let G = ((num >> 8) & 0x00ff) + amt;
+      let B = (num & 0x0000ff) + amt;
+      return (
+        '#' +
+        (
+          0x1000000 +
+          (R < 255 ? (R < 1 ? 0 : R) : 255) * 0x10000 +
+          (G < 255 ? (G < 1 ? 0 : G) : 255) * 0x100 +
+          (B < 255 ? (B < 1 ? 0 : B) : 255)
+        )
+          .toString(16)
+          .slice(1)
+      );
+    }
+
+    function getPatternPalette(baseHex) {
+      const darkColors = ['#6e232c', '#6c468c', '#435585', '#232022', '#6b7280'];
+      const isDark = darkColors.includes(baseHex.toLowerCase());
+      return {
+        primary: isDark ? '#fbf7ee' : '#6e232c',
+        secondary: isDark ? '#f9bed4' : '#ec6b98',
+        leaf: '#6b8e4e',
+        ink: '#232022'
+      };
+    }
+
+    function traceBeadPath(ctx, shape, w, h) {
+      ctx.beginPath();
+      if (shape === 'sphere') {
+        ctx.ellipse(0, 0, w * 0.5, h * 0.48, 0, 0, Math.PI * 2);
+      } else if (shape === 'cylinder') {
+        const r = w * 0.46;
+        ctx.roundRect(-w * 0.46, -h * 0.5, w * 0.92, h, r);
+      } else if (shape === 'disc') {
+        ctx.roundRect(-w * 0.52, -h * 0.48, w * 1.04, h * 0.96, h * 0.45);
+      } else if (shape === 'cube') {
+        ctx.roundRect(-w * 0.48, -h * 0.48, w * 0.96, h * 0.96, 10);
+      } else if (shape === 'heart') {
+        ctx.moveTo(0, h * 0.5);
+        ctx.bezierCurveTo(-w * 0.62, h * 0.15, -w * 0.62, -h * 0.48, -w * 0.24, -h * 0.48);
+        ctx.bezierCurveTo(-w * 0.06, -h * 0.48, 0, -h * 0.3, 0, -h * 0.24);
+        ctx.bezierCurveTo(0, -h * 0.3, w * 0.06, -h * 0.48, w * 0.24, -h * 0.48);
+        ctx.bezierCurveTo(w * 0.62, -h * 0.48, w * 0.62, h * 0.15, 0, h * 0.5);
+      } else if (shape === 'kitty') {
+        ctx.moveTo(-w * 0.22, -h * 0.26);
+        ctx.lineTo(-w * 0.4, -h * 0.52);
+        ctx.lineTo(-w * 0.48, -h * 0.14);
+        ctx.bezierCurveTo(-w * 0.58, h * 0.12, -w * 0.46, h * 0.46, 0, h * 0.46);
+        ctx.bezierCurveTo(w * 0.46, h * 0.46, w * 0.58, h * 0.12, w * 0.48, -h * 0.14);
+        ctx.lineTo(w * 0.4, -h * 0.52);
+        ctx.lineTo(w * 0.22, -h * 0.26);
+        ctx.quadraticCurveTo(0, -h * 0.31, -w * 0.22, -h * 0.26);
+        ctx.closePath();
+      } else if (shape === 'moon') {
+        ctx.moveTo(-w * 0.15, -h * 0.48);
+        ctx.bezierCurveTo(w * 0.48, -h * 0.46, w * 0.48, h * 0.46, -w * 0.15, h * 0.48);
+        ctx.bezierCurveTo(w * 0.14, h * 0.28, w * 0.14, -h * 0.28, -w * 0.15, -h * 0.48);
+        ctx.closePath();
+      } else if (shape === 'star4') {
+        const rx = w * 0.52;
+        const ry = h * 0.54;
+        ctx.moveTo(0, -ry);
+        ctx.quadraticCurveTo(rx * 0.22, -ry * 0.22, rx, 0);
+        ctx.quadraticCurveTo(rx * 0.22, ry * 0.22, 0, ry);
+        ctx.quadraticCurveTo(-rx * 0.22, ry * 0.22, -rx, 0);
+        ctx.quadraticCurveTo(-rx * 0.22, -ry * 0.22, 0, -ry);
+        ctx.closePath();
+      } else if (shape === 'blueberry') {
+        ctx.ellipse(0, 0, w * 0.52, h * 0.48, 0, 0, Math.PI * 2);
+      } else if (shape === 'strawberry') {
+        ctx.moveTo(0, h * 0.52);
+        ctx.bezierCurveTo(-w * 0.56, h * 0.22, -w * 0.54, -h * 0.44, 0, -h * 0.44);
+        ctx.bezierCurveTo(w * 0.54, -h * 0.44, w * 0.56, h * 0.22, 0, h * 0.52);
+      } else if (shape === 'flower' || shape === 'donut') {
+        const petals = shape === 'flower' ? 5 : 16;
+        const outerR = w * 0.52;
+        const innerR = shape === 'flower' ? w * 0.36 : w * 0.49;
+        for (let i = 0; i <= 60; i++) {
+          const a = (i / 60) * Math.PI * 2;
+          const wave = shape === 'flower' ? Math.cos(a * petals) * (outerR - innerR) * 0.55 : 0;
+          const rad = (outerR + innerR) * 0.5 + wave;
+          const px = Math.cos(a - Math.PI / 2) * rad;
+          const py = Math.sin(a - Math.PI / 2) * rad;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        const holeR = w * 0.16;
+        ctx.moveTo(holeR, 0);
+        ctx.arc(0, 0, holeR, 0, Math.PI * 2, true);
+      } else if (shape === 'bow') {
+        ctx.moveTo(-w * 0.12, -h * 0.22);
+        ctx.quadraticCurveTo(-w * 0.52, -h * 0.54, -w * 0.5, 0);
+        ctx.quadraticCurveTo(-w * 0.52, h * 0.54, -w * 0.12, h * 0.22);
+        ctx.lineTo(w * 0.12, h * 0.22);
+        ctx.quadraticCurveTo(w * 0.52, h * 0.54, w * 0.5, 0);
+        ctx.quadraticCurveTo(w * 0.52, -h * 0.54, w * 0.12, -h * 0.22);
+        ctx.closePath();
+      } else if (shape === 'ghost') {
+        ctx.moveTo(0, -h * 0.48);
+        ctx.bezierCurveTo(w * 0.35, -h * 0.48, w * 0.35, -h * 0.1, w * 0.52, h * 0.08);
+        ctx.quadraticCurveTo(w * 0.56, h * 0.24, w * 0.32, h * 0.24);
+        ctx.quadraticCurveTo(w * 0.26, h * 0.5, w * 0.08, h * 0.48);
+        ctx.quadraticCurveTo(0, h * 0.36, -w * 0.08, h * 0.48);
+        ctx.quadraticCurveTo(-w * 0.26, h * 0.5, -w * 0.32, h * 0.24);
+        ctx.quadraticCurveTo(-w * 0.56, h * 0.24, -w * 0.52, h * 0.08);
+        ctx.bezierCurveTo(-w * 0.35, -h * 0.1, -w * 0.35, -h * 0.48, 0, -h * 0.48);
+      }
+    }
+
+    function drawBeadPattern(ctx, bead, w, h) {
+      const pal = getPatternPalette(bead.color);
+      const p = bead.pattern;
+
+      if (bead.shape === 'kitty') {
+        const isDark = ['#232022', '#6c468c', '#435585', '#6e232c'].includes(bead.color.toLowerCase());
+        const featureCol = isDark ? '#fbf7ee' : '#232022';
+
+        ctx.fillStyle = featureCol;
+        ctx.beginPath();
+        ctx.ellipse(-w * 0.2, h * 0.08, 2.3, 3.2, 0, 0, Math.PI * 2);
+        ctx.ellipse(w * 0.2, h * 0.08, 2.3, 3.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#facc15';
+        ctx.strokeStyle = featureCol;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, h * 0.16, 3.2, 2.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = featureCol;
+        ctx.lineWidth = 1.3;
+        [-1, 1].forEach((side) => {
+          [-0.02, 0.08, 0.18].forEach((wy, idx) => {
+            ctx.beginPath();
+            ctx.moveTo(side * w * 0.32, h * wy);
+            ctx.lineTo(side * w * 0.48, h * (wy + (idx - 1) * 0.04));
+            ctx.stroke();
+          });
+        });
+
+        const bx = w * 0.26;
+        const by = -h * 0.26;
+        ctx.fillStyle = bead.color.toLowerCase() === '#ec6b98' ? '#fbf7ee' : '#ec6b98';
+        ctx.strokeStyle = featureCol;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.ellipse(bx - 5, by, 5, 4, -0.3, 0, Math.PI * 2);
+        ctx.ellipse(bx + 5, by, 5, 4, 0.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(bx, by, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        return;
+      }
+
+      if (bead.shape === 'blueberry') {
+        ctx.fillStyle = shadeColor(bead.color, -32);
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? w * 0.2 : w * 0.08;
+          const a = (i * Math.PI) / 5;
+          const px = Math.cos(a) * r;
+          const py = -h * 0.18 + Math.sin(a) * r * 0.75;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      if (bead.shape === 'strawberry') {
+        ctx.fillStyle = '#7c9a4e';
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.32, -h * 0.34);
+        ctx.lineTo(-w * 0.15, -h * 0.2);
+        ctx.lineTo(0, -h * 0.34);
+        ctx.lineTo(w * 0.15, -h * 0.2);
+        ctx.lineTo(w * 0.32, -h * 0.34);
+        ctx.lineTo(w * 0.2, -h * 0.48);
+        ctx.lineTo(-w * 0.2, -h * 0.48);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      if (bead.shape === 'ghost') {
+        ctx.fillStyle = '#f472b6';
+        ctx.beginPath();
+        ctx.arc(0, -h * 0.18, w * 0.32, Math.PI, 0);
+        ctx.lineTo(w * 0.26, -h * 0.02);
+        ctx.lineTo(-w * 0.26, -h * 0.02);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#fffdf7';
+        ctx.beginPath();
+        ctx.arc(0, -h * 0.16, w * 0.17, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#232022';
+        ctx.beginPath();
+        ctx.arc(-w * 0.06, -h * 0.18, 2.2, 0, Math.PI * 2);
+        ctx.arc(w * 0.06, -h * 0.18, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        return;
+      }
+
+      if (p === 'solid') {
+        if (bead.shape === 'bow') {
+          ctx.strokeStyle = shadeColor(bead.color, -24);
+          ctx.lineWidth = 2;
+          ctx.strokeRect(-w * 0.11, -h * 0.24, w * 0.22, h * 0.48);
+        }
+        return;
+      }
+
+      if (p === 'dots') {
+        ctx.fillStyle = pal.primary;
+        const coords = [
+          [-0.25, -0.2], [0.22, -0.22], [0, -0.02],
+          [-0.26, 0.14], [0.24, 0.14], [0, 0.28]
+        ];
+        coords.forEach(([dx, dy]) => {
+          ctx.beginPath();
+          ctx.arc(dx * w, dy * h, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (p === 'stripes') {
+        ctx.fillStyle = pal.primary;
+        for (let x = -w * 0.45; x <= w * 0.45; x += 9) {
+          ctx.fillRect(x, -h * 0.55, 3.6, h * 1.1);
+        }
+      } else if (p === 'gothicStripes') {
+        ctx.fillStyle = bead.color.toLowerCase() === '#232022' ? '#fbf7ee' : '#232022';
+        for (let i = 0; i < 8; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI) / 4);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(-4, -h * 0.6);
+          ctx.lineTo(4, -h * 0.6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+      } else if (p === 'celestial') {
+        ctx.fillStyle = '#fbf7ee';
+        ctx.strokeStyle = '#fbf7ee';
+        ctx.lineWidth = 1.2;
+        const stars = [[0, 0, 7], [-0.24, -0.2, 4], [0.24, 0.18, 4], [-0.18, 0.24, 3.5]];
+        stars.forEach(([sx, sy, sr]) => {
+          const px = sx * w;
+          const py = sy * h;
+          ctx.beginPath();
+          ctx.moveTo(px, py - sr);
+          ctx.quadraticCurveTo(px, py, px + sr, py);
+          ctx.quadraticCurveTo(px, py, px, py + sr);
+          ctx.quadraticCurveTo(px, py, px - sr, py);
+          ctx.quadraticCurveTo(px, py, px, py - sr);
+          ctx.fill();
+        });
+      } else if (p === 'lavenderSprig') {
+        [-0.16, 0.14].forEach((lx, idx) => {
+          const bx = lx * w;
+          ctx.strokeStyle = '#5c7c42';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(bx, h * 0.38);
+          ctx.quadraticCurveTo(bx - 3, 0, bx + (idx === 0 ? -2 : 3), -h * 0.34);
+          ctx.stroke();
+
+          ctx.fillStyle = '#7e57c2';
+          for (let by = -h * 0.32; by <= h * 0.08; by += 6) {
+            ctx.beginPath();
+            ctx.ellipse(bx - 2.5, by, 2.2, 1.4, -0.4, 0, Math.PI * 2);
+            ctx.ellipse(bx + 2.5, by + 2, 2.2, 1.4, 0.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+      } else if (p === 'marble') {
+        ctx.strokeStyle = shadeColor(bead.color, 32);
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.45, -h * 0.25);
+        ctx.bezierCurveTo(-w * 0.1, -h * 0.45, w * 0.1, h * 0.35, w * 0.45, -h * 0.1);
+        ctx.stroke();
+
+        ctx.strokeStyle = shadeColor(bead.color, -28);
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-w * 0.4, h * 0.22);
+        ctx.bezierCurveTo(0, -h * 0.15, w * 0.15, h * 0.4, w * 0.42, h * 0.12);
+        ctx.stroke();
+      } else if (p === 'speckled') {
+        ctx.fillStyle = '#4b3f39';
+        for (let i = 0; i < 24; i++) {
+          const sx = Math.sin(i * 19.3) * w * 0.38;
+          const sy = Math.cos(i * 27.7) * h * 0.38;
+          ctx.beginPath();
+          ctx.arc(sx, sy, (i % 2) + 1.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (p === 'checker') {
+        ctx.fillStyle = pal.primary;
+        const size = 9;
+        for (let row = -3; row <= 3; row++) {
+          for (let col = -3; col <= 3; col++) {
+            if ((row + col) % 2 === 0) ctx.fillRect(col * size, row * size, size, size);
+          }
+        }
+      } else if (p === 'cherries') {
+        [[-0.18, -0.06], [0.16, 0.14]].forEach(([cx, cy]) => {
+          const px = cx * w;
+          const py = cy * h;
+          ctx.strokeStyle = pal.leaf;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(px - 3, py + 3);
+          ctx.quadraticCurveTo(px, py - 7, px + 2, py - 9);
+          ctx.quadraticCurveTo(px + 4, py - 6, px + 4, py + 3);
+          ctx.stroke();
+          ctx.fillStyle = '#d62828';
+          ctx.beginPath();
+          ctx.arc(px - 3.5, py + 4, 3.2, 0, Math.PI * 2);
+          ctx.arc(px + 3.5, py + 4, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (p === 'flowers') {
+        [[-0.2, -0.14], [0.2, -0.1], [0, 0.18]].forEach(([fx, fy]) => {
+          const px = fx * w;
+          const py = fy * h;
+          ctx.fillStyle = pal.primary;
+          for (let a = 0; a < 5; a++) {
+            const ang = (a * Math.PI * 2) / 5;
+            ctx.beginPath();
+            ctx.arc(px + Math.cos(ang) * 3.5, py + Math.sin(ang) * 3.5, 2.2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.fillStyle = '#f6e38f';
+          ctx.beginPath();
+          ctx.arc(px, py, 2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (p === 'hearts') {
+        [[0, -0.04], [-0.24, -0.2], [0.24, 0.2]].forEach(([hx, hy], idx) => {
+          const s = idx === 0 ? 7 : 4.2;
+          const px = hx * w;
+          const py = hy * h;
+          ctx.fillStyle = pal.secondary;
+          ctx.beginPath();
+          ctx.moveTo(px, py + s * 0.5);
+          ctx.bezierCurveTo(px - s, py - s * 0.2, px - s * 0.5, py - s, px, py - s * 0.35);
+          ctx.bezierCurveTo(px + s * 0.5, py - s, px + s, py - s * 0.2, px, py + s * 0.5);
+          ctx.fill();
+        });
+      } else if (p === 'eyes') {
+        [-w * 0.16, w * 0.16].forEach((ex) => {
+          const ey = -h * 0.08;
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#232022';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.ellipse(ex, ey, 5.2, 3.6, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#232022';
+          ctx.beginPath();
+          ctx.arc(ex + 1.2, ey, 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (p === 'cow') {
+        ctx.fillStyle = pal.ink;
+        [[-0.25, -0.2, 8, 6], [0.24, -0.12, 7, 9], [-0.12, 0.22, 9, 6], [0.2, 0.26, 6, 5]].forEach(([bx, by, rx, ry]) => {
+          ctx.beginPath();
+          ctx.ellipse(bx * w, by * h, rx, ry, 0.4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (p === 'eightball') {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(0, 0, w * 0.24, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#232022';
+        ctx.font = 'bold 12px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('8', 0, 1);
+      }
+    }
+
+    function renderClayBead(ctx, bead, x, y, scale = 1) {
+      const shapeMeta = SHAPES.find((s) => s.id === bead.shape) || SHAPES[0];
+      const w = shapeMeta.w * scale;
+      const h = shapeMeta.h * scale;
+
+      ctx.save();
+      ctx.translate(x, y);
+
+      ctx.save();
+      ctx.translate(3 * scale, 5 * scale);
+      traceBeadPath(ctx, bead.shape, w, h);
+      ctx.fillStyle = 'rgba(65, 42, 35, 0.22)';
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      traceBeadPath(ctx, bead.shape, w, h);
+      ctx.clip();
+
+      const grad = ctx.createRadialGradient(-w * 0.22, -h * 0.24, w * 0.06, 0, 0, Math.max(w, h) * 0.72);
+      grad.addColorStop(0, shadeColor(bead.color, 18));
+      grad.addColorStop(0.55, bead.color);
+      grad.addColorStop(1, shadeColor(bead.color, -24));
+      ctx.fillStyle = grad;
+      ctx.fillRect(-w, -h, w * 2, h * 2);
+
+      drawBeadPattern(ctx, bead, w, h);
+
+      ctx.strokeStyle = 'rgba(43, 30, 26, 0.22)';
+      ctx.lineWidth = 4 * scale;
+      traceBeadPath(ctx, bead.shape, w, h);
+      ctx.stroke();
+
+      if (bead.glazed) {
+        ctx.save();
+        ctx.rotate(-0.35);
+        const shineGrad = ctx.createLinearGradient(0, -h * 0.42, 0, -h * 0.08);
+        shineGrad.addColorStop(0, 'rgba(255, 255, 255, 0.88)');
+        shineGrad.addColorStop(1, 'rgba(255, 255, 255, 0.05)');
+        ctx.fillStyle = shineGrad;
+        ctx.beginPath();
+        ctx.ellipse(-w * 0.08, -h * 0.25, w * 0.24, h * 0.11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.beginPath();
+        ctx.arc(w * 0.18, -h * 0.22, 2.3 * scale, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      ctx.restore();
+
+      traceBeadPath(ctx, bead.shape, w, h);
+      ctx.strokeStyle = 'rgba(70, 48, 40, 0.28)';
+      ctx.lineWidth = 1.2 * scale;
+      ctx.stroke();
+
+      ctx.restore();
+      return h;
+    }
+
+    function renderSpacerBead(ctx, spacerId, x, y, scale = 1) {
+      if (spacerId === 'none') return;
+      const r = (spacerId === 'pearl' ? 6.8 : 5.5) * scale;
+      ctx.save();
+      ctx.translate(x, y);
+
+      ctx.fillStyle = 'rgba(65, 42, 35, 0.2)';
+      ctx.beginPath();
+      ctx.arc(1.5, 2.5, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      const grad = ctx.createRadialGradient(-r * 0.35, -r * 0.35, 1, 0, 0, r);
+      if (spacerId === 'gold') {
+        grad.addColorStop(0, '#fef9c3');
+        grad.addColorStop(0.55, '#eab308');
+        grad.addColorStop(1, '#854d0e');
+      } else if (spacerId === 'pearl') {
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.6, '#fdf8f2');
+        grad.addColorStop(1, '#d6cfc7');
+      } else if (spacerId === 'black') {
+        grad.addColorStop(0, '#6b7280');
+        grad.addColorStop(0.5, '#232022');
+        grad.addColorStop(1, '#09090b');
+      } else {
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.5, '#d1d5db');
+        grad.addColorStop(1, '#6b7280');
+      }
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function renderClasp(ctx, claspId, x, y, scale = 1) {
+      const meta = CLASPS.find((c) => c.id === claspId) || CLASPS[0];
+      let lightCol = '#ffffff';
+      let midCol = '#cbd5e1';
+      let darkCol = '#64748b';
+
+      if (meta.metal === 'gold') {
+        lightCol = '#fef08a';
+        midCol = '#eab308';
+        darkCol = '#a16207';
+      } else if (meta.metal === 'black') {
+        lightCol = '#6b7280';
+        midCol = '#27272a';
+        darkCol = '#09090b';
+      }
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scale, scale);
+
+      ctx.strokeStyle = 'rgba(60, 40, 30, 0.2)';
+      ctx.lineWidth = 6.5;
+
+      const grad = ctx.createLinearGradient(-22, -22, 22, 22);
+      grad.addColorStop(0, lightCol);
+      grad.addColorStop(0.45, midCol);
+      grad.addColorStop(0.75, darkCol);
+      grad.addColorStop(1, lightCol);
+
+      if (meta.type === 'ring') {
+        ctx.beginPath();
+        ctx.arc(2, 3, 21, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.arc(0, 0, 21, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (meta.type === 'lobster') {
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.roundRect(-11, -26, 22, 34, 11);
+        ctx.stroke();
+
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(0, 16, 8, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function renderDanglingCord(ctx, cordId, startX, startY, totalLen, swayAngle) {
+      const meta = CORDS.find((c) => c.id === cordId) || CORDS[0];
+      ctx.save();
+      ctx.translate(startX, startY);
+
+      if (meta.style === 'lace') {
+        const ribbonW = 19;
+        const len = totalLen + 38;
+        const isBlack = meta.color === '#232022';
+        ctx.save();
+        ctx.rotate(swayAngle * 0.25);
+
+        ctx.fillStyle = isBlack ? 'rgba(25, 22, 24, 0.88)' : 'rgba(255, 255, 255, 0.88)';
+        ctx.fillRect(-ribbonW - 6, 0, ribbonW, len);
+
+        ctx.strokeStyle = isBlack ? 'rgba(90, 85, 90, 0.7)' : 'rgba(210, 200, 195, 0.85)';
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(-ribbonW - 6, 0, ribbonW, len);
+
+        for (let y = 8; y < len - 6; y += 10) {
+          ctx.beginPath();
+          ctx.arc(-ribbonW * 0.5 - 6, y, 2.2, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(-ribbonW - 6, y, 3, Math.PI * 0.5, Math.PI * 1.5);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else if (meta.style === 'velvetBow') {
+        ctx.save();
+        ctx.rotate(swayAngle * 0.2);
+        ctx.strokeStyle = meta.color;
+        ctx.lineWidth = 4.2;
+        ctx.lineCap = 'round';
+
+        ctx.beginPath();
+        ctx.moveTo(0, 4);
+        ctx.bezierCurveTo(-28, -14, -34, 14, 0, 6);
+        ctx.bezierCurveTo(34, 14, 28, -14, 0, 4);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-2, 6);
+        ctx.quadraticCurveTo(-18, 45, -14, 95);
+        ctx.moveTo(2, 6);
+        ctx.quadraticCurveTo(22, 50, 26, 105);
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        [-1, 1].forEach((dir, idx) => {
+          ctx.save();
+          ctx.rotate(swayAngle * (0.28 + idx * 0.08) + dir * 0.04);
+          const len = totalLen + 30 + idx * 14;
+          ctx.strokeStyle = 'rgba(55, 38, 32, 0.16)';
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-8 + dir * 2, 2);
+          ctx.quadraticCurveTo(-14 + dir * 6, len * 0.5, -10 + dir * 8, len);
+          ctx.stroke();
+
+          ctx.strokeStyle = meta.color;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(-9 + dir * 2, 0);
+          ctx.quadraticCurveTo(-15 + dir * 6, len * 0.5, -11 + dir * 8, len);
+          ctx.stroke();
+          ctx.restore();
+        });
+      }
+
+      ctx.restore();
+    }
+
+    // -----------------------------
+    // ٥. خلفيات التصوير والعرض
+    // -----------------------------
+    function renderShowcaseBackdrop(ctx, w, h, type) {
+      ctx.save();
+
+      if (type === 'dish') {
+        const bgGrad = ctx.createRadialGradient(w * 0.4, h * 0.35, 30, w * 0.5, h * 0.5, Math.max(w, h) * 0.8);
+        bgGrad.addColorStop(0, '#f8f7f4');
+        bgGrad.addColorStop(1, '#dcd9d2');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const cy = h * 0.52;
+        const rx = Math.min(w * 0.36, 145);
+        const ry = Math.min(h * 0.41, 195);
+
+        const traceWavyDish = (scaleFactor) => {
+          ctx.beginPath();
+          const steps = 90;
+          for (let i = 0; i <= steps; i++) {
+            const a = (i / steps) * Math.PI * 2;
+            const wave = Math.sin(a * 5) * 11 * scaleFactor + Math.cos(a * 3) * 6 * scaleFactor;
+            const px = cx + Math.cos(a) * (rx * scaleFactor + wave);
+            const py = cy + Math.sin(a) * (ry * scaleFactor + wave);
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+        };
+
+        ctx.save();
+        ctx.translate(8, 14);
+        traceWavyDish(1);
+        ctx.fillStyle = 'rgba(60, 55, 50, 0.16)';
+        ctx.fill();
+        ctx.restore();
+
+        traceWavyDish(1);
+        const rimGrad = ctx.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry);
+        rimGrad.addColorStop(0, '#ffffff');
+        rimGrad.addColorStop(0.6, '#f4f2ee');
+        rimGrad.addColorStop(1, '#dfdcd5');
+        ctx.fillStyle = rimGrad;
+        ctx.fill();
+        ctx.strokeStyle = '#d6d2c9';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        traceWavyDish(0.76);
+        const innerGrad = ctx.createLinearGradient(cx - rx, cy - ry, cx + rx, cy + ry);
+        innerGrad.addColorStop(0, '#e3e0d8');
+        innerGrad.addColorStop(0.5, '#f2f0ec');
+        innerGrad.addColorStop(1, '#ffffff');
+        ctx.fillStyle = innerGrad;
+        ctx.fill();
+      } else if (type === 'satin') {
+        const baseGrad = ctx.createLinearGradient(0, 0, w, h);
+        baseGrad.addColorStop(0, '#e68aa6');
+        baseGrad.addColorStop(0.5, '#d97292');
+        baseGrad.addColorStop(1, '#c45b7c');
+        ctx.fillStyle = baseGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        for (let i = -2; i < 8; i++) {
+          const yOff = (h / 6) * i;
+          const foldGrad = ctx.createLinearGradient(0, yOff, w * 0.4, yOff + 55);
+          foldGrad.addColorStop(0, 'rgba(255, 225, 236, 0)');
+          foldGrad.addColorStop(0.5, 'rgba(255, 225, 236, 0.24)');
+          foldGrad.addColorStop(1, 'rgba(130, 42, 72, 0.18)');
+          ctx.fillStyle = foldGrad;
+          ctx.beginPath();
+          ctx.moveTo(0, yOff);
+          ctx.bezierCurveTo(w * 0.35, yOff - 25, w * 0.65, yOff + 35, w, yOff - 10);
+          ctx.lineTo(w, yOff + 50);
+          ctx.bezierCurveTo(w * 0.65, yOff + 85, w * 0.35, yOff + 25, 0, yOff + 55);
+          ctx.closePath();
+          ctx.fill();
+        }
+      } else if (type === 'velvet') {
+        const vGrad = ctx.createRadialGradient(w * 0.5, h * 0.45, 20, w * 0.5, h * 0.5, Math.max(w, h) * 0.75);
+        vGrad.addColorStop(0, '#2c2730');
+        vGrad.addColorStop(1, '#141216');
+        ctx.fillStyle = vGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+        for (let i = 0; i < 24; i++) {
+          const sx = (i * 89) % w;
+          const sy = (i * 131) % h;
+          ctx.beginPath();
+          ctx.arc(sx, sy, (i % 2) + 1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (type === 'wood') {
+        ctx.fillStyle = '#e7d3b8';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(168, 130, 92, 0.25)';
+        ctx.lineWidth = 2;
+        for (let y = 0; y < h; y += 22) {
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.bezierCurveTo(w * 0.33, y + 6, w * 0.66, y - 6, w, y + 2);
+          ctx.stroke();
+        }
+      } else if (type === 'gingham') {
+        ctx.fillStyle = '#fffdf7';
+        ctx.fillRect(0, 0, w, h);
+        const sq = 26;
+        for (let y = 0; y < h; y += sq) {
+          for (let x = 0; x < w; x += sq) {
+            const row = Math.floor(y / sq);
+            const col = Math.floor(x / sq);
+            if ((row + col) % 2 === 0) {
+              ctx.fillStyle = 'rgba(216, 180, 254, 0.28)';
+              ctx.fillRect(x, y, sq, sq);
+            }
+          }
+        }
+      }
+
+      const isDarkBg = type === 'satin' || type === 'velvet';
+      ctx.fillStyle = isDarkBg ? 'rgba(255, 255, 255, 0.85)' : 'rgba(124, 139, 78, 0.78)';
+      ctx.font = 'italic bold 14px "Playfair Display", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✿ tea makes keychains ✿', w * 0.5, h - 14);
+
+      ctx.restore();
+    }
+
+    // -----------------------------
+    // ٦. حلقة الحركة الفيزيائية للكانفاس
+    // -----------------------------
+    const mainCanvas = document.getElementById('keychainCanvas');
+    const mainCtx = mainCanvas.getContext('2d');
+
+    function resizeMainCanvas() {
+      const wrapper = document.getElementById('canvasWrapper');
+      if (!wrapper) return;
+      const rect = wrapper.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      mainCanvas.width = rect.width * dpr;
+      mainCanvas.height = rect.height * dpr;
+      mainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener('resize', resizeMainCanvas);
+
+    function updatePhysics() {
+      physics.time += 0.04;
+
+      if (!physics.isDragging) {
+        const gravity = 0.016;
+        const damping = 0.94;
+        const breeze = Math.sin(physics.time * 0.8) * 0.0004;
+
+        physics.angAcc = -gravity * Math.sin(physics.angle) + breeze;
+        physics.angVel = (physics.angVel + physics.angAcc) * damping;
+        physics.angle += physics.angVel;
+
+        const cordTarget = physics.angle * 1.25;
+        physics.cordVel = (physics.cordVel + (cordTarget - physics.cordAngle) * 0.04) * 0.9;
+        physics.cordAngle += physics.cordVel;
+      }
+
+      state.sparkles = state.sparkles.filter((sp) => sp.life > 0);
+      state.sparkles.forEach((sp) => {
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.life -= 0.03;
+      });
+    }
+
+    function renderMainScene() {
+      const wrapper = document.getElementById('canvasWrapper');
+      if (!wrapper) return;
+      const w = wrapper.clientWidth;
+      const h = wrapper.clientHeight;
+
+      mainCtx.clearRect(0, 0, w, h);
+      renderShowcaseBackdrop(mainCtx, w, h, state.backdrop);
+
+      const anchorX = w * 0.5;
+      const anchorY = Math.max(54, h * 0.13);
+
+      const maxStrandHeight = h - anchorY - 65;
+      const estimatedHeight = 45 + state.strand.length * 52;
+      const scale = Math.min(1.08, Math.max(0.72, maxStrandHeight / Math.max(220, estimatedHeight)));
+
+      renderClasp(mainCtx, state.clasp, anchorX, anchorY, scale);
+
+      const claspBottomY = anchorY + 20 * scale;
+      renderDanglingCord(
+        mainCtx,
+        state.cord,
+        anchorX,
+        claspBottomY,
+        state.strand.length * 46 * scale,
+        physics.cordAngle
+      );
+
+      mainCtx.save();
+      mainCtx.translate(anchorX, claspBottomY);
+
+      if (state.strand.length === 0) {
+        mainCtx.fillStyle = state.backdrop === 'velvet' ? '#ffffff' : '#7c8b4e';
+        mainCtx.font = 'bold 15px Cairo, sans-serif';
+        mainCtx.textAlign = 'center';
+        mainCtx.fillText('الميدالية فارغة حالياً!', 0, 75);
+        mainCtx.font = '13px Cairo, sans-serif';
+        mainCtx.fillText('أضيفي خرزات طينية من الاستوديو ✨', 0, 98);
+      } else {
+        let curX = 0;
+        let curY = 8 * scale;
+        const hasSpacers = state.spacer !== 'none';
+
+        mainCtx.save();
+        let tempX = 0;
+        let tempY = 4 * scale;
+        mainCtx.beginPath();
+        mainCtx.moveTo(0, 0);
+        state.strand.forEach((bead, idx) => {
+          const segAngle = physics.angle * (1 + idx * 0.12);
+          const shapeMeta = SHAPES.find((s) => s.id === bead.shape) || SHAPES[0];
+          const stepH = (shapeMeta.h + (hasSpacers ? 12 : 4)) * scale;
+          tempX += Math.sin(segAngle) * stepH;
+          tempY += Math.cos(segAngle) * stepH;
+          mainCtx.lineTo(tempX, tempY);
+        });
+        mainCtx.lineTo(tempX - 6 * scale, tempY + 26 * scale);
+        mainCtx.moveTo(tempX, tempY);
+        mainCtx.lineTo(tempX + 7 * scale, tempY + 24 * scale);
+        mainCtx.strokeStyle = state.cord.includes('black') ? '#232022' : '#e7dfd3';
+        mainCtx.lineWidth = 3 * scale;
+        mainCtx.lineCap = 'round';
+        mainCtx.stroke();
+        mainCtx.restore();
+
+        state.strand.forEach((bead, idx) => {
+          const segAngle = physics.angle * (1 + idx * 0.12);
+          const shapeMeta = SHAPES.find((s) => s.id === bead.shape) || SHAPES[0];
+          const beadH = shapeMeta.h * scale;
+
+          if (hasSpacers) {
+            curX += Math.sin(segAngle) * (6 * scale);
+            curY += Math.cos(segAngle) * (6 * scale);
+            renderSpacerBead(mainCtx, state.spacer, curX, curY, scale);
+            curX += Math.sin(segAngle) * (6 * scale);
+            curY += Math.cos(segAngle) * (6 * scale);
+          }
+
+          curX += Math.sin(segAngle) * (beadH * 0.5);
+          curY += Math.cos(segAngle) * (beadH * 0.5);
+
+          mainCtx.save();
+          mainCtx.translate(curX, curY);
+          mainCtx.rotate(-segAngle);
+          renderClayBead(mainCtx, bead, 0, 0, scale);
+          mainCtx.restore();
+
+          curX += Math.sin(segAngle) * (beadH * 0.5 + 3 * scale);
+          curY += Math.cos(segAngle) * (beadH * 0.5 + 3 * scale);
+        });
+
+        renderSpacerBead(mainCtx, state.spacer === 'none' ? 'silver' : state.spacer, curX, curY + 2 * scale, scale * 0.85);
+      }
+
+      mainCtx.restore();
+
+      state.sparkles.forEach((sp) => {
+        mainCtx.save();
+        mainCtx.globalAlpha = Math.max(0, sp.life);
+        mainCtx.fillStyle = sp.color;
+        mainCtx.translate(sp.x, sp.y);
+        mainCtx.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? sp.size : sp.size * 0.35;
+          const a = (i * Math.PI) / 4;
+          if (i === 0) mainCtx.moveTo(Math.cos(a) * r, Math.sin(a) * r);
+          else mainCtx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        mainCtx.closePath();
+        mainCtx.fill();
+        mainCtx.restore();
+      });
+    }
+
+    function spawnSparkles(x, y, count = 14) {
+      const colors = ['#fef08a', '#f472b6', '#ffffff', '#d8b4fe'];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const speed = 1.2 + Math.random() * 2.8;
+        state.sparkles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.8,
+          size: 5 + Math.random() * 5,
+          color: colors[i % colors.length],
+          life: 1
+        });
+      }
+    }
+
+    function animateLoop() {
+      updatePhysics();
+      renderMainScene();
+      requestAnimationFrame(animateLoop);
+    }
+
+    // -----------------------------
+    // ٧. تفاعل اللمس والماوس لتحريك الميدالية
+    // -----------------------------
+    function handlePointerDown(e) {
+      sound.init();
+      const rect = mainCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      physics.isDragging = true;
+      physics.lastPointerX = clientX - rect.left;
+      physics.lastPointerY = clientY - rect.top;
+
+      const hint = document.getElementById('swingHint');
+      if (hint) hint.style.opacity = '0.4';
+    }
+
+    function handlePointerMove(e) {
+      const rect = mainCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+
+      if (physics.isDragging) {
+        const dx = px - physics.lastPointerX;
+        physics.angle = Math.max(-0.65, Math.min(0.65, physics.angle - dx * 0.0055));
+        physics.angVel = -dx * 0.0025;
+        if (Math.abs(dx) > 4) {
+          sound.playCeramicClink(Math.min(1.5, Math.abs(dx) * 0.08));
+        }
+      } else {
+        const centerX = rect.width * 0.5;
+        if (Math.abs(px - centerX) < 55 && py > 50 && py < rect.height - 40) {
+          const dx = px - physics.lastPointerX;
+          if (Math.abs(dx) > 2) {
+            physics.angVel -= dx * 0.0012;
+            sound.playCeramicClink(0.5);
+          }
+        }
+      }
+
+      physics.lastPointerX = px;
+      physics.lastPointerY = py;
+    }
+
+    function handlePointerUp() {
+      physics.isDragging = false;
+    }
+
+    mainCanvas.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('mousemove', handlePointerMove);
+    window.addEventListener('mouseup', handlePointerUp);
+
+    mainCanvas.addEventListener('touchstart', handlePointerDown, { passive: true });
+    mainCanvas.addEventListener('touchmove', handlePointerMove, { passive: true });
+    window.addEventListener('touchend', handlePointerUp);
+
+    // -----------------------------
+    // ٨. تقييم طلبات الزبائن بالعربية
+    // -----------------------------
+    function loadCurrentCustomerOrder() {
+      const order = CUSTOMER_ORDERS[state.currentOrderIdx % CUSTOMER_ORDERS.length];
+      document.getElementById('customerAvatar').textContent = order.avatar;
+      document.getElementById('customerName').textContent = order.customer;
+      const badge = document.getElementById('customerThemeBadge');
+      badge.textContent = order.themeLabel;
+      badge.className = `font-en text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-[#7c8b4e] ${order.badgeStyle}`;
+      document.getElementById('customerPrompt').textContent = order.prompt;
+    }
+
+    function evaluateOrderDelivery() {
+      if (state.strand.length < 2) {
+        showToast('💌 أضيفي خرزتين على الأقل قبل تسليم الطلب للزبونة!');
+        sound.playPop(300);
+        return;
+      }
+
+      const order = CUSTOMER_ORDERS[state.currentOrderIdx % CUSTOMER_ORDERS.length];
+      const crit = order.criteria;
+
+      let colorMatches = 0;
+      let shapeMatches = 0;
+      let glazedCount = 0;
+
+      state.strand.forEach((b) => {
+        if (crit.colors.includes(b.color.toLowerCase())) colorMatches++;
+        if (crit.shapes.includes(b.shape)) shapeMatches++;
+        if (b.glazed) glazedCount++;
+      });
+
+      const cordMatch = crit.cords.includes(state.cord);
+      const spacerMatch = crit.spacers.includes(state.spacer);
+
+      let score = 0;
+      const checks = [];
+
+      if (colorMatches >= Math.ceil(state.strand.length * 0.5)) {
+        score += 2;
+        checks.push(`✅ ألوان الثيم متناسقة ومطابقة (${colorMatches}/${state.strand.length} خرزات)`);
+      } else {
+        checks.push(`💡 نصيحة: جرّبي استخدام ألوان أكثر تناسب ثيم ${order.themeLabel}`);
+      }
+
+      if (shapeMatches >= 1) {
+        score += 2;
+        checks.push(`✅ أضفتِ الشكل المطلوب في الميدالية!`);
+      } else {
+        checks.push(`💡 نصيحة: أضيفي أحد الأشكال التي طلبتها الزبونة`);
+      }
+
+      if (cordMatch || spacerMatch) {
+        score += 1;
+        checks.push(`✅ اختيار رائع للدانتيل/الفيونكة أو الخرز الفاصل!`);
+      } else {
+        checks.push(`💡 نصيحة: تفقدي تبويب "٢. الشرائط والفواصل" لاختيار شريط مناسب`);
+      }
+
+      if (glazedCount >= Math.ceil(state.strand.length * 0.5)) {
+        score += 1;
+        checks.push(`✅ لمعة Glaze السيراميك واضحة وجميلة!`);
+      }
+
+      let stars = 1;
+      let feedbackMsg = '';
+      if (score >= 5) {
+        stars = 3;
+        feedbackMsg = `"يا إلهي ${order.customer} وقعت في حب الميدالية!! كل خرزة ولون وشريط يطابق ثيم ${order.themeLabel} بشكل مثالي! ١٠/١٠!"`;
+      } else if (score >= 3) {
+        stars = 2;
+        feedbackMsg = `"لطيفة جداً!! أحببتُ لمسة الـ ${order.themeLabel} التي صنعتِها، شكراً جزيلاً على هذا الإبداع!"`;
+      } else {
+        stars = 1;
+        feedbackMsg = `"شكراً لصنع الميدالية! في المرة القادمة حاولي مطابقة الألوان والأشكال المطلوبة أكثر لتحصلي على ٣ نجوم!"`;
+      }
+
+      state.ordersCompleted += 1;
+      document.getElementById('ordersCompletedBadge').textContent = state.ordersCompleted;
+
+      document.getElementById('modalCustomerAvatar').textContent = order.avatar;
+      document.getElementById('modalThemeTag').textContent = `ثيم: ${order.themeLabel}`;
+      document.getElementById('modalTitle').textContent = stars === 3 ? 'تطابق مثالي!' : stars === 2 ? 'تصميم لطيف جداً!' : 'تم تسليم الطلب!';
+      document.getElementById('modalStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+      document.getElementById('modalFeedback').textContent = feedbackMsg;
+      document.getElementById('modalChecklist').innerHTML = checks.map((c) => `<div>${c}</div>`).join('');
+
+      document.getElementById('ratingModal').classList.remove('hidden');
+      sound.playSparkleChime();
+      const rect = mainCanvas.getBoundingClientRect();
+      spawnSparkles(rect.width * 0.5, rect.height * 0.4, 24);
+    }
+
+    // -----------------------------
+    // ٩. بناء واجهة الاستوديو التفاعلية
+    // -----------------------------
+    const previewCanvas = document.getElementById('beadPreviewCanvas');
+    const previewCtx = previewCanvas.getContext('2d');
+
+    function updateDraftBeadPreview() {
+      previewCtx.clearRect(0, 0, previewCanvas.width, previewCanvas.height);
+
+      previewCtx.fillStyle = '#fff9fc';
+      previewCtx.fillRect(0, 0, 120, 120);
+      previewCtx.fillStyle = '#fbcfe8';
+      for (let y = 16; y < 120; y += 24) {
+        for (let x = 16; x < 120; x += 24) {
+          previewCtx.beginPath();
+          previewCtx.arc(x, y, 2, 0, Math.PI * 2);
+          previewCtx.fill();
+        }
+      }
+
+      renderClayBead(previewCtx, state.draftBead, 60, 60, 1.45);
+
+      const badge = document.getElementById('glazeBadge');
+      const btnText = document.getElementById('glazeBtnText');
+      if (state.draftBead.glazed) {
+        badge.textContent = '✨ Glaze لامع';
+        badge.className = 'absolute top-1 right-1 bg-[#fef08a] border border-[#7c8b4e] text-[9px] font-bold px-1.5 py-0.2 rounded-full';
+        btnText.textContent = 'اللمسة: Glaze لامع';
+      } else {
+        badge.textContent = '🧶 طين مطفي';
+        badge.className = 'absolute top-1 right-1 bg-[#f3e8ff] border border-[#7c8b4e] text-[9px] font-bold px-1.5 py-0.2 rounded-full';
+        btnText.textContent = 'اللمسة: طين مطفي';
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMessage');
+      if (el) el.textContent = msg;
+    }
+
+    function buildShapeGrid() {
+      const grid = document.getElementById('shapeGrid');
+      grid.innerHTML = '';
+      SHAPES.forEach((sh) => {
+        const btn = document.createElement('button');
+        const active = state.draftBead.shape === sh.id;
+        btn.className = `btn-whimsical py-1 px-1 rounded-xl text-xs font-bold flex flex-col items-center justify-center gap-0.5 ${
+          active ? 'bg-[#f472b6] text-white' : 'bg-white text-[#5c4033]'
+        }`;
+        btn.innerHTML = `<span class="text-sm leading-none">${sh.icon}</span><span class="text-[10px] truncate w-full text-center">${sh.name}</span>`;
+        btn.onclick = () => {
+          state.draftBead.shape = sh.id;
+          sound.playPop(540);
+          buildShapeGrid();
+          updateDraftBeadPreview();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function buildColorGrid() {
+      const grid = document.getElementById('colorGrid');
+      grid.innerHTML = '';
+      CLAY_COLORS.forEach((col) => {
+        const btn = document.createElement('button');
+        const active = state.draftBead.color.toLowerCase() === col.hex.toLowerCase();
+        btn.title = col.name;
+        btn.className = `w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 transition-transform cursor-pointer ${
+          active ? 'border-[#7c8b4e] scale-115 ring-2 ring-[#f472b6]' : 'border-[#7c8b4e]/60 hover:scale-105'
+        }`;
+        btn.style.backgroundColor = col.hex;
+        btn.style.boxShadow = 'inset 0 2px 3px rgba(255,255,255,0.65), inset 0 -2px 3px rgba(0,0,0,0.22)';
+        btn.onclick = () => {
+          state.draftBead.color = col.hex;
+          sound.playPop(600);
+          buildColorGrid();
+          updateDraftBeadPreview();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function buildPatternGrid() {
+      const grid = document.getElementById('patternGrid');
+      grid.innerHTML = '';
+      PATTERNS.forEach((pat) => {
+        const btn = document.createElement('button');
+        const active = state.draftBead.pattern === pat.id;
+        btn.className = `btn-whimsical py-1.5 px-1.5 rounded-xl text-[11px] font-bold truncate ${
+          active ? 'bg-[#d8b4fe] text-[#5c4033]' : 'bg-white text-[#5c4033]'
+        }`;
+        btn.textContent = pat.name;
+        btn.onclick = () => {
+          state.draftBead.pattern = pat.id;
+          sound.playPop(660);
+          buildPatternGrid();
+          updateDraftBeadPreview();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function buildClaspGrid() {
+      const grid = document.getElementById('claspGrid');
+      grid.innerHTML = '';
+      CLASPS.forEach((cl) => {
+        const btn = document.createElement('button');
+        const active = state.clasp === cl.id;
+        btn.className = `btn-whimsical p-2 rounded-2xl text-xs font-bold flex flex-col items-center gap-1 ${
+          active ? 'bg-[#f472b6] text-white' : 'bg-white text-[#5c4033]'
+        }`;
+        const icon = cl.metal === 'gold' ? '🟡' : cl.metal === 'black' ? '⚫' : '⚪';
+        btn.innerHTML = `<span class="text-base">${icon}</span><span>${cl.name}</span>`;
+        btn.onclick = () => {
+          state.clasp = cl.id;
+          sound.playCeramicClink(1.1);
+          physics.angVel += 0.05;
+          buildClaspGrid();
+          showToast(`✨ تم تغيير الحلقة إلى: ${cl.name}`);
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function buildSpacerGrid() {
+      const grid = document.getElementById('spacerGrid');
+      grid.innerHTML = '';
+      SPACERS.forEach((sp) => {
+        const btn = document.createElement('button');
+        const active = state.spacer === sp.id;
+        btn.className = `btn-whimsical p-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 ${
+          active ? 'bg-[#d8b4fe] text-[#5c4033]' : 'bg-white text-[#5c4033]'
+        }`;
+        const dot =
+          sp.id === 'none'
+            ? '🚫'
+            : `<span class="w-3.5 h-3.5 rounded-full border border-[#7c8b4e] shrink-0" style="background:${sp.color}"></span>`;
+        btn.innerHTML = `${dot}<span class="truncate">${sp.name}</span>`;
+        btn.onclick = () => {
+          state.spacer = sp.id;
+          sound.playCeramicClink(0.9);
+          buildSpacerGrid();
+          showToast(`✨ تم اختيار الفواصل: ${sp.name}`);
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function buildCordGrid() {
+      const grid = document.getElementById('cordGrid');
+      grid.innerHTML = '';
+      CORDS.forEach((cd) => {
+        const btn = document.createElement('button');
+        const active = state.cord === cd.id;
+        btn.className = `btn-whimsical p-2 rounded-xl text-[11px] font-bold flex items-center gap-1.5 ${
+          active ? 'bg-[#fef08a] text-[#5c4033]' : 'bg-white text-[#5c4033]'
+        }`;
+        btn.innerHTML = `
+          <span class="w-4 h-4 rounded-full border border-[#7c8b4e] shrink-0" style="background:${cd.color}"></span>
+          <span class="truncate">${cd.name}</span>
+        `;
+        btn.onclick = () => {
+          state.cord = cd.id;
+          sound.playPop(500);
+          physics.cordVel += 0.14;
+          buildCordGrid();
+          showToast(`🎀 تم إضافة: ${cd.name}`);
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function buildPresetGrid() {
+      const grid = document.getElementById('presetGrid');
+      grid.innerHTML = '';
+      PRESETS.forEach((pr) => {
+        const card = document.createElement('button');
+        card.className = 'btn-whimsical bg-white p-2.5 rounded-2xl text-right flex flex-col justify-between gap-1 hover:bg-[#fff9fc]';
+        const dotsHtml = pr.beads
+          .map((b) => `<span class="w-3.5 h-3.5 rounded-full border border-[#7c8b4e]" style="background:${b.color}"></span>`)
+          .join('');
+        card.innerHTML = `
+          <div class="flex items-center justify-between w-full gap-1">
+            <span class="font-bold text-xs sm:text-sm text-[#5c4033] truncate">${pr.name}</span>
+            <div class="flex items-center gap-0.5 shrink-0">${dotsHtml}</div>
+          </div>
+          <p class="text-[11px] text-[#7c8b4e] leading-tight">${pr.desc}</p>
+        `;
+        card.onclick = () => {
+          state.clasp = pr.clasp;
+          state.cord = pr.cord;
+          state.spacer = pr.spacer;
+          state.strand = JSON.parse(JSON.stringify(pr.beads));
+          physics.angVel = 0.09;
+          sound.playSparkleChime();
+          const rect = mainCanvas.getBoundingClientRect();
+          spawnSparkles(rect.width * 0.5, rect.height * 0.4, 18);
+          renderActiveBeadsList();
+          buildClaspGrid();
+          buildSpacerGrid();
+          buildCordGrid();
+          showToast(`💌 تم تحميل تصميم "${pr.name}"!`);
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function renderActiveBeadsList() {
+      const list = document.getElementById('activeBeadsList');
+      const countLabel = document.getElementById('beadCountLabel');
+      countLabel.textContent = state.strand.length;
+      list.innerHTML = '';
+
+      if (state.strand.length === 0) {
+        list.innerHTML = `<div class="text-xs text-[#7c8b4e] py-3 px-2">لا توجد خرزات بعد — اضغطي "أضف للميدالية" للبدء!</div>`;
+        return;
+      }
+
+      state.strand.forEach((bead, index) => {
+        const item = document.createElement('div');
+        item.className = 'flex flex-col items-center bg-white border border-[#7c8b4e] rounded-xl p-1.5 shrink-0 shadow-sm min-w-[62px]';
+
+        const miniCanvas = document.createElement('canvas');
+        miniCanvas.width = 44;
+        miniCanvas.height = 44;
+        miniCanvas.className = 'w-9 h-9';
+        const mCtx = miniCanvas.getContext('2d');
+        renderClayBead(mCtx, bead, 22, 22, 0.62);
+
+        const controls = document.createElement('div');
+        controls.className = 'flex items-center gap-1 mt-1';
+
+        const upBtn = document.createElement('button');
+        upBtn.textContent = '↑';
+        upBtn.title = 'تحريك للأعلى';
+        upBtn.className = 'w-4 h-4 rounded bg-[#f3e8ff] text-[10px] font-bold hover:bg-[#d8b4fe] disabled:opacity-30';
+        upBtn.disabled = index === 0;
+        upBtn.onclick = () => {
+          const temp = state.strand[index - 1];
+          state.strand[index - 1] = state.strand[index];
+          state.strand[index] = temp;
+          sound.playCeramicClink(0.9);
+          renderActiveBeadsList();
+        };
+
+        const downBtn = document.createElement('button');
+        downBtn.textContent = '↓';
+        downBtn.title = 'تحريك للأسفل';
+        downBtn.className = 'w-4 h-4 rounded bg-[#f3e8ff] text-[10px] font-bold hover:bg-[#d8b4fe] disabled:opacity-30';
+        downBtn.disabled = index === state.strand.length - 1;
+        downBtn.onclick = () => {
+          const temp = state.strand[index + 1];
+          state.strand[index + 1] = state.strand[index];
+          state.strand[index] = temp;
+          sound.playCeramicClink(0.9);
+          renderActiveBeadsList();
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.textContent = '×';
+        delBtn.title = 'حذف الخرزة';
+        delBtn.className = 'w-4 h-4 rounded bg-[#fee2e2] text-[#e11d48] text-[11px] font-bold hover:bg-[#fecaca]';
+        delBtn.onclick = () => {
+          state.strand.splice(index, 1);
+          sound.playPop(380);
+          renderActiveBeadsList();
+          showToast('🗑️ تم حذف الخرزة من الميدالية');
+        };
+
+        controls.appendChild(upBtn);
+        controls.appendChild(downBtn);
+        controls.appendChild(delBtn);
+
+        item.appendChild(miniCanvas);
+        item.appendChild(controls);
+        list.appendChild(item);
+      });
+    }
+
+    // -----------------------------
+    // ١٠. الأحداث والأزرار التفاعلية
+    // -----------------------------
+    document.getElementById('modeOrdersBtn').addEventListener('click', () => {
+      state.gameMode = 'orders';
+      document.getElementById('modeOrdersBtn').classList.add('mode-active');
+      document.getElementById('modeFreeBtn').classList.remove('mode-active');
+      document.getElementById('customerOrderCard').classList.remove('hidden');
+      sound.playPop(600);
+      showToast('💌 وضع طلبات الزبائن مفعّل! صمّمي حسب الثيم المطلوب.');
+    });
+
+    document.getElementById('modeFreeBtn').addEventListener('click', () => {
+      state.gameMode = 'free';
+      document.getElementById('modeFreeBtn').classList.add('mode-active');
+      document.getElementById('modeOrdersBtn').classList.remove('mode-active');
+      document.getElementById('customerOrderCard').classList.add('hidden');
+      sound.playPop(540);
+      showToast('🎨 الوضع الحر (Free Studio)! أبدعي أي ميدالية على ذوقكِ.');
+    });
+
+    document.getElementById('deliverOrderBtn').addEventListener('click', evaluateOrderDelivery);
+
+    document.getElementById('skipOrderBtn').addEventListener('click', () => {
+      state.currentOrderIdx = (state.currentOrderIdx + 1) % CUSTOMER_ORDERS.length;
+      loadCurrentCustomerOrder();
+      sound.playPop(560);
+      showToast('✨ تم الانتقال إلى طلب زبونة جديدة!');
+    });
+
+    document.getElementById('modalKeepEditingBtn').addEventListener('click', () => {
+      document.getElementById('ratingModal').classList.add('hidden');
+      sound.playPop(500);
+    });
+
+    document.getElementById('modalNextCustomerBtn').addEventListener('click', () => {
+      document.getElementById('ratingModal').classList.add('hidden');
+      state.currentOrderIdx = (state.currentOrderIdx + 1) % CUSTOMER_ORDERS.length;
+      loadCurrentCustomerOrder();
+      sound.playPop(620);
+      showToast('💌 وصل طلب زبونة جديدة!');
+    });
+
+    document.querySelectorAll('.studio-tab').forEach((tabBtn) => {
+      tabBtn.addEventListener('click', () => {
+        document.querySelectorAll('.studio-tab').forEach((b) => b.classList.remove('tab-active'));
+        tabBtn.classList.add('tab-active');
+
+        const target = tabBtn.dataset.tab;
+        document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+        sound.playPop(580);
+      });
+    });
+
+    document.querySelectorAll('.bg-choice-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.backdrop = btn.dataset.bg;
+        document.querySelectorAll('.bg-choice-btn').forEach((b) => {
+          b.classList.remove('ring-2', 'ring-[#7c8b4e]', 'scale-105');
+        });
+        btn.classList.add('ring-2', 'ring-[#7c8b4e]', 'scale-105');
+        sound.playPop(520);
+      });
+    });
+
+    document.getElementById('glazeToggleBtn').addEventListener('click', () => {
+      state.draftBead.glazed = !state.draftBead.glazed;
+      if (state.draftBead.glazed) {
+        sound.playSparkleChime();
+        showToast('✨ تم التلميع بطبقة Glaze زجاجية لامعة!');
+      } else {
+        sound.playPop(420);
+        showToast('🧶 تم التحويل إلى ملمس الطين المطفي');
+      }
+      updateDraftBeadPreview();
+    });
+
+    document.getElementById('addBeadToStrandBtn').addEventListener('click', () => {
+      if (state.strand.length >= 6) {
+        showToast('🎀 الحد الأقصى ٦ خرزات لكل ميدالية! احذفي خرزة لإضافة المزيد.');
+        sound.playPop(320);
+        return;
+      }
+      state.strand.push({ ...state.draftBead });
+      physics.angVel += 0.06;
+      sound.playCeramicClink(1.2);
+      const rect = mainCanvas.getBoundingClientRect();
+      spawnSparkles(rect.width * 0.5, rect.height * 0.45, 10);
+      renderActiveBeadsList();
+      showToast('💖 تمت إضافة الخرزة الطينية إلى ميداليتكِ!');
+    });
+
+    document.getElementById('clearStrandBtn').addEventListener('click', () => {
+      state.strand = [];
+      sound.playPop(350);
+      renderActiveBeadsList();
+      showToast('✨ تم تفريغ الميدالية — جاهزة لتصميم جديد!');
+    });
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      sound.muted = !sound.muted;
+      document.getElementById('soundIcon').textContent = sound.muted ? '🔇' : '🔔';
+      if (!sound.muted) sound.playPop(620);
+    });
+
+    document.getElementById('randomizeBtn').addEventListener('click', () => {
+      const rand = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      state.clasp = rand(CLASPS).id;
+      state.cord = rand(CORDS).id;
+      state.spacer = rand(SPACERS).id;
+
+      const count = 4 + Math.floor(Math.random() * 2);
+      const newStrand = [];
+      for (let i = 0; i < count; i++) {
+        newStrand.push({
+          shape: rand(SHAPES).id,
+          color: rand(CLAY_COLORS).hex,
+          pattern: rand(PATTERNS).id,
+          glazed: true
+        });
+      }
+      state.strand = newStrand;
+      physics.angVel = 0.11;
+      sound.playSparkleChime();
+      const rect = mainCanvas.getBoundingClientRect();
+      spawnSparkles(rect.width * 0.5, rect.height * 0.42, 20);
+      renderActiveBeadsList();
+      buildClaspGrid();
+      buildSpacerGrid();
+      buildCordGrid();
+      showToast('✨ تم تصميم ميدالية عشوائية لطيفة لكِ!');
+    });
+
+    function setPhotoMode(enabled) {
+      state.photoMode = enabled;
+      const header = document.getElementById('appHeader');
+      const studio = document.getElementById('studioSection');
+      const backdropToolbar = document.getElementById('backdropToolbar');
+      const strandManager = document.getElementById('strandManager');
+      const saveBtn = document.getElementById('savePngBtn');
+      const swingHint = document.getElementById('swingHint');
+      const photoBar = document.getElementById('photoModeBar');
+      const showcaseSection = document.getElementById('showcaseSection');
+      const canvasWrapper = document.getElementById('canvasWrapper');
+
+      if (enabled) {
+        header.classList.add('photo-mode-hidden');
+        studio.classList.add('photo-mode-hidden');
+        backdropToolbar.classList.add('photo-mode-hidden');
+        strandManager.classList.add('photo-mode-hidden');
+        saveBtn.classList.add('photo-mode-hidden');
+        swingHint.classList.add('photo-mode-hidden');
+        photoBar.classList.remove('hidden');
+
+        showcaseSection.classList.remove('lg:col-span-5');
+        showcaseSection.classList.add('lg:col-span-12', 'max-w-md', 'mx-auto', 'w-full', 'mt-12');
+        canvasWrapper.style.height = '560px';
+      } else {
+        header.classList.remove('photo-mode-hidden');
+        studio.classList.remove('photo-mode-hidden');
+        backdropToolbar.classList.remove('photo-mode-hidden');
+        strandManager.classList.remove('photo-mode-hidden');
+        saveBtn.classList.remove('photo-mode-hidden');
+        swingHint.classList.remove('photo-mode-hidden');
+        photoBar.classList.add('hidden');
+
+        showcaseSection.classList.add('lg:col-span-5');
+        showcaseSection.classList.remove('lg:col-span-12', 'max-w-md', 'mx-auto', 'w-full', 'mt-12');
+        canvasWrapper.style.height = '';
+      }
+      setTimeout(resizeMainCanvas, 20);
+    }
+
+    document.getElementById('photoModeBtn').addEventListener('click', () => {
+      sound.playPop(640);
+      setPhotoMode(true);
+    });
+
+    document.getElementById('exitPhotoModeBtn').addEventListener('click', () => {
+      sound.playPop(500);
+      setPhotoMode(false);
+    });
+
+    function downloadKeychainImage() {
+      try {
+        const savedAngle = physics.angle;
+        const savedCordAngle = physics.cordAngle;
+        physics.angle = 0;
+        physics.cordAngle = 0;
+        renderMainScene();
+
+        const dataUrl = mainCanvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = 'tea-makes-keychains.png';
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        physics.angle = savedAngle;
+        physics.cordAngle = savedCordAngle;
+        sound.playSparkleChime();
+        showToast('💾 تم حفظ صورة الميدالية بصيغة PNG!');
+      } catch (err) {
+        showToast('📸 تلميح: التقطي لقطة شاشة (Screenshot) لحفظ الميدالية!');
+      }
+    }
+
+    document.getElementById('savePngBtn').addEventListener('click', downloadKeychainImage);
+    document.getElementById('downloadPngPhotoBtn').addEventListener('click', downloadKeychainImage);
+
+    // -----------------------------
+    // ١١. تشغيل اللعبة عند التحميل
+    // -----------------------------
+    window.onload = function () {
+      loadCurrentCustomerOrder();
+      buildShapeGrid();
+      buildColorGrid();
+      buildPatternGrid();
+      buildClaspGrid();
+      buildSpacerGrid();
+      buildCordGrid();
+      buildPresetGrid();
+      renderActiveBeadsList();
+      updateDraftBeadPreview();
+      resizeMainCanvas();
+      animateLoop();
+    };
+  </script>
+</body>
+</html>
